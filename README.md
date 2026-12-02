@@ -1,4 +1,3 @@
-HTML
 <p align="center">
   <img src="https://prettygit.com/api/card?type=scene&username=Johnmesfn&theme=glass&scene=annual-report&v=12" alt="Hero scene" width="100%" />
 </p>
