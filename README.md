@@ -1,6 +1,6 @@
 <!-- HEADER:START -->
 <p align="center">
-  <img src="./assets/header.svg?v=1" alt="Yohannes Mesfin — Recruiter Profile Banner" width="100%" />
+  <img src="./assets/header.svg?v=a5cb5770" alt="Yohannes Mesfin — Recruiter Profile Banner" width="100%" />
 </p>
 <!-- HEADER:END -->
 
@@ -47,7 +47,36 @@
 ### 📌 Highlighted Portfolio Projects
 
 <!-- FEATURED_PROJECTS:START -->
-<p><i>Syncing featured repositories...</i></p>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>📦 <a href="https://github.com/Johnmesfn/tiny-time-ago">tiny-time-ago</a> &nbsp;⭐ <b>2</b></h4>
+      <p>Production-ready repository built with modern engineering practices.</p>
+      <p><code>TypeScript</code></p>
+      <sub>Updated: Nov 23, 2026</sub>
+    </td>
+    <td width="50%" valign="top">
+      <h4>📦 <a href="https://github.com/Johnmesfn/geez-utils">geez-utils</a></h4>
+      <p>Production-ready repository built with modern engineering practices.</p>
+      <p><code>Go</code></p>
+      <sub>Updated: Dec 04, 2026</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>📦 <a href="https://github.com/Johnmesfn/portfolio">portfolio</a></h4>
+      <p>Production-ready repository built with modern engineering practices.</p>
+      <p><code>JavaScript</code></p>
+      <sub>Updated: Nov 10, 2026</sub>
+    </td>
+    <td width="50%" valign="top">
+      <h4>📦 <a href="https://github.com/Johnmesfn/automation-project">automation-project</a></h4>
+      <p>Production-ready repository built with modern engineering practices.</p>
+      <p><code>Code</code></p>
+      <sub>Updated: Mar 04, 2026</sub>
+    </td>
+  </tr>
+</table>
 <!-- FEATURED_PROJECTS:END -->
 
 ---
@@ -56,13 +85,23 @@
 ### 📊 Live Engineering Metrics
 | Public Repositories | Total Stars | Followers | Primary Languages |
 | :---: | :---: | :---: | :--- |
-| `Syncing...` | `Syncing...` | `Syncing...` | `Python • Go • JavaScript • SQL` |
+| `14` | `2` | `2` | `Python • JavaScript • Go • TypeScript` |
 
 ### 🚀 Recently Pushed Repositories
 | Repository | Description | Stack | Updated |
 | :--- | :--- | :---: | :---: |
-| *Auto-syncing on push...* | | | |
+| [**geez-utils**](https://github.com/Johnmesfn/geez-utils) | Active repository | `Go` | Dec 04, 2026 |
+| [**tiny-time-ago**](https://github.com/Johnmesfn/tiny-time-ago) ⭐ `2` | Active repository | `TypeScript` | Nov 23, 2026 |
+| [**portfolio**](https://github.com/Johnmesfn/portfolio) | Active repository | `JavaScript` | Nov 10, 2026 |
+| [**automation-project**](https://github.com/Johnmesfn/automation-project) | Active repository | `Code` | Mar 04, 2026 |
+| [**ai-code-review-assignment**](https://github.com/Johnmesfn/ai-code-review-assignment) | Active repository | `Python` | Jan 17, 2026 |
 
 ### ⚡ Latest Commit & Push Activity
-- *Fetching live repository updates...*
+- 🔨 Pushed updates to [**Johnmesfn**](https://github.com/Johnmesfn/Johnmesfn) *(Dec 02, 2026)*
+- 🔨 Pushed updates to [**Johnmesfn**](https://github.com/Johnmesfn/Johnmesfn) *(Dec 02, 2026)*
+- 🔨 Pushed updates to [**Johnmesfn**](https://github.com/Johnmesfn/Johnmesfn) *(Dec 02, 2026)*
+- 🔨 Pushed updates to [**tiny-time-ago**](https://github.com/Johnmesfn/tiny-time-ago) *(Nov 23, 2026)*
+- 🔨 Pushed updates to [**portfolio**](https://github.com/Johnmesfn/portfolio) *(Nov 10, 2026)*
+
+<sub><i>Auto-synced via GitHub Actions • Last updated: 2026-12-06 16:09 UTC</i></sub>
 <!-- LIVE_PROFILE:END -->
