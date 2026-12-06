@@ -1,4 +1,4 @@
-<!-- ⚠️ Content between START/END markers is managed by scripts/sync_recruiter_readme.py — edit outside them. -->
+<!-- Content between START/END markers is managed by scripts/sync_recruiter_readme.py — edit outside them. -->
 
 <!-- HEADER:START -->
 <div align="center">
@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://linkedin.com/in/yohannesmesfin" title="LinkedIn">
-    <img src="https://img.shields.io/badge/-161B22?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn" height="32" />
+    <img src="https://img.shields.io/badge/in-0A66C2?style=for-the-badge" alt="LinkedIn" height="32" />
   </a>
   &nbsp;&nbsp;
   <a href="mailto:mesfiny711@gmail.com" title="Email">
@@ -26,7 +26,7 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <p><b>💼 ENGINEERING &amp; OPERATIONS IMPACT</b></p>
+      <p><img src="https://img.shields.io/badge/ENGINEERING_%26_OPERATIONS_IMPACT-161B22?style=flat-square&logo=target&logoColor=3FB950" alt="Engineering & Operations Impact" /></p>
       <ul>
         <li><b>Technical &amp; Revenue Operations:</b> Build customer revenue &amp; usage dashboards, track KPIs, and bridge technical and business workflows.</li>
         <li><b>QA Automation &amp; FinTech:</b> Engineered automated USSD &amp; mobile test suites in <b>Python &amp; Robot Framework</b> on <b>Jenkins CI/CD</b>, plus load testing with <b>Apache JMeter</b>.</li>
@@ -34,7 +34,7 @@
       </ul>
     </td>
     <td width="50%" valign="top">
-      <p><b>🧰 CORE ENGINEERING STACK</b></p>
+      <p><img src="https://img.shields.io/badge/CORE_ENGINEERING_STACK-161B22?style=flat-square&logo=stackshare&logoColor=58A6FF" alt="Core Engineering Stack" /></p>
       <p>
         <img src="https://img.shields.io/badge/Python-161B22?style=flat-square&logo=python&logoColor=3776AB" alt="Python" />
         <img src="https://img.shields.io/badge/Go-161B22?style=flat-square&logo=go&logoColor=00ADD8" alt="Go" />
@@ -56,7 +56,7 @@
   </tr>
 </table>
 
-<p align="center"><b>🚀 FEATURED ENGINEERING PROJECTS</b></p>
+<p align="center"><img src="https://img.shields.io/badge/FEATURED_ENGINEERING_PROJECTS-0D1117?style=flat-square&logo=github&logoColor=58A6FF" alt="Featured Engineering Projects" /></p>
 
 <!-- FEATURED_PROJECTS:START -->
 <table>
@@ -91,7 +91,7 @@
 </table>
 <!-- FEATURED_PROJECTS:END -->
 
-<p align="center"><b>📊 ENGINEERING TELEMETRY</b></p>
+<p align="center"><img src="https://img.shields.io/badge/ENGINEERING_TELEMETRY-0D1117?style=flat-square&logo=grafana&logoColor=3FB950" alt="Engineering Telemetry" /></p>
 
 <!-- DASHBOARD:START -->
 <div align="center">
@@ -102,7 +102,7 @@
 </div>
 <!-- DASHBOARD:END -->
 
-<p align="center"><b>⚡ RECENT ACTIVITY &amp; COMMITS</b></p>
+<p align="center"><img src="https://img.shields.io/badge/RECENT_ACTIVITY_%26_COMMITS-0D1117?style=flat-square&logo=git&logoColor=FFA657" alt="Recent Activity & Commits" /></p>
 
 <!-- ACTIVITY_CARD:START -->
 <div align="center">

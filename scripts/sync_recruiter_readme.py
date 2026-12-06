@@ -4,7 +4,7 @@
 Design rules:
 - Stdlib only - nothing to pip-install in CI.
 - Deterministic - same GitHub data => byte-identical files => no commit churn.
-- The "Synced" footer only advances when real content changes.
+- The "Updated" footer only advances when real content changes.
 - README marker blocks are always rebuilt (self-healing, incl. ?v= cache busting).
 - Every card ships in dark + light; the README picks via prefers-color-scheme.
 """
@@ -33,13 +33,12 @@ TOKEN = os.environ.get("GITHUB_TOKEN")
 if TOKEN:
     HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
-STAMP = "@@SYNCED@@"  # replaced with the real time only when content actually changes
+STAMP = "@@SYNCED@@"
 
 MONO = "ui-monospace, SFMono-Regular, Menlo, monospace"
 SANS = "system-ui, -apple-system, Segoe UI, sans-serif"
 STAR_POINTS = "0.00,-7.00 1.76,-2.43 6.66,-2.16 2.85,0.93 4.11,5.66 0.00,3.00 -4.11,5.66 -2.85,0.93 -6.66,-2.16 -1.76,-2.43"
 
-# GitHub Primer palettes - native look in both dark and light themes.
 THEMES = {
     "dark": {
         "bg": "#0D1117", "tile": "#161B22", "border": "#30363D", "track": "#21262D",
@@ -69,11 +68,8 @@ LANG_LOGOS = {
 }
 FALLBACK_PALETTE = ["#58A6FF", "#3FB950", "#D29922", "#BC8CFF", "#FF7B72"]
 
-# ------------------------------------------------------------------ GitHub API
-
 
 def fetch_json(url, retries=3):
-    """GET with a hard timeout and retries on transient errors / rate limits."""
     for attempt in range(1, retries + 1):
         try:
             req = urllib.request.Request(url, headers=HEADERS)
@@ -117,9 +113,6 @@ def fetch_recent_events(window_start):
     return events
 
 
-# ------------------------------------------------------------------ helpers
-
-
 def parse_ts(value):
     if not value:
         return None
@@ -145,7 +138,6 @@ def shields_escape(text):
 
 
 def _icon(kind, x, y, color):
-    """Minimal geometric KPI icons (no icon-font dependency inside SVG)."""
     if kind == "star":
         return f'<g transform="translate({x},{y})"><polygon points="{STAR_POINTS}" fill="{color}"/></g>'
     bodies = {
@@ -165,9 +157,6 @@ def _live_dot(cx, cy, color):
         f'<animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>'
         f"</circle>"
     )
-
-
-# ------------------------------------------------------------------ SVG cards
 
 
 def build_header_svg(t, user):
@@ -399,8 +388,6 @@ def build_activity_svg(t, recent_repos, activity_items):
 """
 
 
-# ------------------------------------------------------------------ sync engine
-
 _FOOTER_RES = (
     re.compile(r"(Updated )[^<]*"),
     re.compile(rf"(github\.com/{USERNAME} • )[^<]*"),
@@ -408,14 +395,12 @@ _FOOTER_RES = (
 
 
 def _normalize(svg):
-    """Blank out the sync footer so timestamps alone never count as a change."""
     for rx in _FOOTER_RES:
         svg = rx.sub(lambda m: m.group(1) + STAMP, svg)
     return svg
 
 
 def sync_card_pair(name, marker, alt, build, readme, stamp, *args):
-    """Write dark+light variants atomically; rebuild the README <picture> block."""
     os.makedirs("assets", exist_ok=True)
     paths = {th: f"assets/{name}-{th}.svg" for th in ("dark", "light")}
     olds, contents = {}, {}
@@ -480,7 +465,10 @@ def build_featured_cards_html(project_repos):
     for i in range(0, len(cards), 2):
         cells = []
         for r in cards[i : i + 2]:
-            pin = "📌 " if r["name"] in pinned else ""
+            pin_badge = (
+                ' &nbsp;<img src="https://img.shields.io/badge/PINNED-161B22?style=flat-square&logo=pinboard&logoColor=3FB950" alt="Pinned" />'
+                if r["name"] in pinned else ""
+            )
             name = esc(r["name"])
             url = esc(r["html_url"])
             desc = esc(truncate(
@@ -510,7 +498,7 @@ def build_featured_cards_html(project_repos):
             )
             cells.append(
                 f'    <td width="50%" valign="top">\n'
-                f'      <p><b>{pin}<a href="{url}">{name}</a></b></p>\n'
+                f'      <p><b><a href="{url}">{name}</a></b>{pin_badge}</p>\n'
                 f"      <p>{lang_badge}{star_badge} &nbsp; {pills}</p>\n"
                 f"      <p>{desc}</p>\n"
                 f"      <sub>Updated {updated}{live}</sub>\n"
@@ -525,9 +513,6 @@ def build_featured_cards_html(project_repos):
         + "\n".join(rows)
         + "\n</table>\n<!-- FEATURED_PROJECTS:END -->"
     )
-
-
-# ------------------------------------------------------------------ main
 
 
 def main():
@@ -634,9 +619,9 @@ def main():
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
-        icons = {"updated": "✅ updated", "unchanged": "♻️ unchanged"}
-        lines = ["## 📊 Engineering Telemetry Sync", "", "| Card | Status |", "|---|---|"]
-        lines += [f"| {k} | {icons[v]} |" for k, v in statuses.items()]
+        labels = {"updated": "[UPDATED]", "unchanged": "[UNCHANGED]"}
+        lines = ["## Engineering Telemetry Sync", "", "| Card | Status |", "|---|---|"]
+        lines += [f"| {k} | {labels[v]} |" for k, v in statuses.items()]
         lines += [
             "",
             f"**Repos:** {public_repos} · **Stars:** {total_stars} · "
