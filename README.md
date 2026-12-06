@@ -1,6 +1,6 @@
 <!-- HEADER:START -->
 <p align="center">
-  <img src="./assets/header.svg?v=1" alt="Yohannes Mesfin — Engineering Profile" width="100%" />
+  <img src="./assets/header.svg?v=d3af8c9d" alt="Yohannes Mesfin — Engineering Profile" width="100%" />
 </p>
 <!-- HEADER:END -->
 
@@ -59,13 +59,38 @@
 ### <img src="https://img.shields.io/badge/FEATURED_ENGINEERING_WORK-0D1117?style=flat-square&logo=github&logoColor=58A6FF" alt="Featured Work" />
 
 <!-- FEATURED_PROJECTS:START -->
-<p><i>Loading featured projects...</i></p>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Johnmesfn/tiny-time-ago">tiny-time-ago</a></h4>
+      <p><img src="https://img.shields.io/badge/TypeScript-161B22?style=flat-square&logo=typescript&logoColor=58A6FF" alt="TypeScript" /> <img src="https://img.shields.io/badge/★_2-161B22?style=flat-square&logoColor=D29922" alt="Stars" /> &nbsp; </p>
+      <p>Production-ready repository built with clean architecture and automated tests.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Johnmesfn/geez-utils">geez-utils</a></h4>
+      <p><img src="https://img.shields.io/badge/Go-161B22?style=flat-square&logo=go&logoColor=58A6FF" alt="Go" /> &nbsp; </p>
+      <p>Production-ready repository built with clean architecture and automated tests.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Johnmesfn/portfolio">portfolio</a></h4>
+      <p><img src="https://img.shields.io/badge/JavaScript-161B22?style=flat-square&logo=javascript&logoColor=58A6FF" alt="JavaScript" /> &nbsp; </p>
+      <p>Production-ready repository built with clean architecture and automated tests.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Johnmesfn/automation-project">automation-project</a></h4>
+      <p><img src="https://img.shields.io/badge/Code-161B22?style=flat-square&logo=code&logoColor=58A6FF" alt="Code" /> &nbsp; </p>
+      <p>Production-ready repository built with clean architecture and automated tests.</p>
+    </td>
+  </tr>
+</table>
 <!-- FEATURED_PROJECTS:END -->
 
 <br />
 
 <!-- TELEMETRY:START -->
 <p align="center">
-  <img src="./assets/telemetry-dashboard.svg?v=1" alt="Engineering Telemetry Dashboard" width="100%" />
+  <img src="./assets/telemetry-dashboard.svg?v=cce2284a" alt="Engineering Telemetry Dashboard" width="100%" />
 </p>
 <!-- TELEMETRY:END -->
