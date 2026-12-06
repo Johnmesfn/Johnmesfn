@@ -1,49 +1,69 @@
-name: Update Recruiter Profile
+name: Sync Engineering Portfolio
 
 on:
   schedule:
-    - cron: "0 */2 * * *" # Runs every 2 hours ONLY on default branch (main)
+    - cron: "0 */2 * * *" # Every 2h (UTC). Scheduled runs only fire on the default branch.
   push:
-    branches:
-      - main
-      - dev
+    branches: [main, dev]
     paths:
       - "scripts/**"
-      - ".github/workflows/**"
+      - ".github/workflows/profile-dashboard.yml"
   workflow_dispatch:
 
-# Prevents two runs from colliding on the same branch
 concurrency:
-  group: profile-sync-${{ github.ref }}
-  cancel-in-progress: true
-
-permissions:
-  contents: write
+  group: profile-dashboard-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  sync-profile:
+  sync-dashboard:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
     steps:
       - name: Checkout profile repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.13"
 
-      - name: Generate visual cards & sync live profile
+      - name: Generate portfolio cards & sync README
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/sync_recruiter_readme.py
 
-      - name: Commit updated README and SVG assets safely
+      - name: Commit & push (no-op safe, race-proof)
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add README.md assets/*.svg
-          if ! git diff --quiet || ! git diff --staged --quiet; then
-            git commit -m "chore: sync live recruiter profile"
-            git pull --rebase origin "${GITHUB_REF_NAME}" || true
-            git push
+          set -euo pipefail
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- README.md
+          if [ -d assets ]; then git add -- assets; fi
+
+          if git diff --cached --quiet; then
+            echo "Portfolio already up to date — nothing to commit."
+            echo "### ♻️ Portfolio already up to date" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
+
+          git commit -m "chore(portfolio): sync telemetry cards [skip ci]"
+
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "### ✅ Portfolio synced (push attempt ${attempt})" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Push rejected — rebasing onto origin/${GITHUB_REF_NAME} (attempt ${attempt}/3)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            sleep $((attempt * 5))
+          done
+
+          echo "::error::Could not push after 3 attempts."
+          exit 1
