@@ -3,8 +3,8 @@
 <!-- HEADER:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg?v=1" />
-    <img src="./assets/header-light.svg?v=1" alt="Yohannes Mesfin — Engineering Portfolio" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg?v=5247973c" />
+    <img src="./assets/header-light.svg?v=5247973c" alt="Yohannes Mesfin - Engineering Portfolio" width="100%" />
   </picture>
 </div>
 <!-- HEADER:END -->
@@ -59,7 +59,36 @@
 <p align="center"><b>🚀 FEATURED ENGINEERING PROJECTS</b></p>
 
 <!-- FEATURED_PROJECTS:START -->
-<p><i>Syncing featured repositories…</i></p>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p><b><a href="https://github.com/Johnmesfn/tiny-time-ago">tiny-time-ago</a></b></p>
+      <p><img src="https://img.shields.io/badge/TypeScript-161B22?style=flat-square&logo=typescript&logoColor=58A6FF" alt="TypeScript" /> <img src="https://img.shields.io/badge/Stars-2-161B22?style=flat-square&logo=github&logoColor=D29922" alt="2 stars" /> &nbsp; </p>
+      <p>No description yet - see the repository for details.</p>
+      <sub>Updated Nov 23, 2026</sub>
+    </td>
+    <td width="50%" valign="top">
+      <p><b><a href="https://github.com/Johnmesfn/geez-utils">geez-utils</a></b></p>
+      <p><img src="https://img.shields.io/badge/Go-161B22?style=flat-square&logo=go&logoColor=58A6FF" alt="Go" /> &nbsp; </p>
+      <p>No description yet - see the repository for details.</p>
+      <sub>Updated Dec 04, 2026</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><b><a href="https://github.com/Johnmesfn/portfolio">portfolio</a></b></p>
+      <p><img src="https://img.shields.io/badge/JavaScript-161B22?style=flat-square&logo=javascript&logoColor=58A6FF" alt="JavaScript" /> &nbsp; </p>
+      <p>No description yet - see the repository for details.</p>
+      <sub>Updated Nov 10, 2026</sub>
+    </td>
+    <td width="50%" valign="top">
+      <p><b><a href="https://github.com/Johnmesfn/automation-project">automation-project</a></b></p>
+      <p><img src="https://img.shields.io/badge/Code-161B22?style=flat-square" alt="Code" /> &nbsp; </p>
+      <p>No description yet - see the repository for details.</p>
+      <sub>Updated Mar 04, 2026</sub>
+    </td>
+  </tr>
+</table>
 <!-- FEATURED_PROJECTS:END -->
 
 <p align="center"><b>📊 ENGINEERING TELEMETRY</b></p>
@@ -67,8 +96,8 @@
 <!-- DASHBOARD:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/dashboard-dark.svg?v=1" />
-    <img src="./assets/dashboard-light.svg?v=1" alt="Engineering Telemetry — Live Metrics, Languages & Activity" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/dashboard-dark.svg?v=9d40c24f" />
+    <img src="./assets/dashboard-light.svg?v=9d40c24f" alt="Engineering Telemetry - Live Metrics, Languages &amp; Activity" width="100%" />
   </picture>
 </div>
 <!-- DASHBOARD:END -->
@@ -78,8 +107,8 @@
 <!-- ACTIVITY_CARD:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=1" />
-    <img src="./assets/activity-light.svg?v=1" alt="Recent Repositories & Live Commit Feed" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=8e9c8f50" />
+    <img src="./assets/activity-light.svg?v=8e9c8f50" alt="Recent Repositories &amp; Live Commit Feed" width="100%" />
   </picture>
 </div>
 <!-- ACTIVITY_CARD:END -->
