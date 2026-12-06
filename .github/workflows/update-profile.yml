@@ -9,7 +9,7 @@ on:
       - dev
     paths-ignore:
       - "README.md"
-      - "assets/header.svg"
+      - "assets/*.svg"
   workflow_dispatch:
 
 permissions:
@@ -27,15 +27,15 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Generate header SVG & sync live profile
+      - name: Generate visual charts & sync live profile
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/sync_recruiter_readme.py
 
-      - name: Commit updated README and header SVG
+      - name: Commit updated README and SVG charts
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add README.md assets/header.svg
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: sync live recruiter profile"
+          git add README.md assets/*.svg
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: sync live recruiter profile and charts"
           git push

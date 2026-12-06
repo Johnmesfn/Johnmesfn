@@ -4,7 +4,7 @@ import json
 import os
 import re
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 USERNAME = "Johnmesfn"
 HEADERS = {
@@ -94,11 +94,107 @@ def build_header_svg(user):
 """
 
 
-def sync_header_svg(user, readme_text):
-    os.makedirs("assets", exist_ok=True)
-    svg_path = "assets/header.svg"
-    new_svg = build_header_svg(user)
+def build_stats_chart_svg(public_repos, total_stars, followers, lang_percentages, daily_counts, synced_date):
+    lang_colors = {
+        "Python": "#3572A5",
+        "Go": "#00ADD8",
+        "JavaScript": "#F1E05A",
+        "TypeScript": "#3178C6",
+        "SQL": "#E38C00",
+        "HTML": "#E34C26",
+        "CSS": "#563D7C",
+        "Shell": "#89E051",
+    }
+    fallback_palette = ["#58A6FF", "#3FB950", "#D29922", "#BC8CFF", "#FF7B72"]
 
+    # Build stacked horizontal bar chart for languages
+    bar_x = 340
+    total_bar_w = 340
+    bar_rects = []
+    legend_items = []
+
+    for idx, (lang, pct) in enumerate(lang_percentages[:5]):
+        color = lang_colors.get(lang, fallback_palette[idx % len(fallback_palette)])
+        seg_w = max(8, round((pct / 100.0) * total_bar_w))
+        if bar_x + seg_w > 340 + total_bar_w:
+            seg_w = (340 + total_bar_w) - bar_x
+        if seg_w > 0:
+            bar_rects.append(
+                f'<rect x="{bar_x}" y="76" width="{seg_w}" height="14" rx="3" fill="{color}"/>'
+            )
+            bar_x += seg_w + 3
+
+        col = idx % 2
+        row = idx // 2
+        lx = 340 + (col * 175)
+        ly = 116 + (row * 26)
+        legend_items.append(
+            f'<circle cx="{lx + 6}" cy="{ly - 4}" r="5" fill="{color}"/>'
+            f'<text x="{lx + 18}" y="{ly}" fill="#C9D1D9" font-family="system-ui, sans-serif" font-size="12.5" font-weight="500">{html.escape(lang)} <tspan fill="#8B949E">({pct}%)</tspan></text>'
+        )
+
+    # Build 7-day activity sparkline bar chart on the right
+    max_day = max(daily_counts.values()) if daily_counts else 1
+    max_day = max(max_day, 1)
+    spark_bars = []
+    sorted_days = sorted(daily_counts.items())
+    for i, (day_label, count) in enumerate(sorted_days):
+        bx = 720 + (i * 30)
+        bar_h = max(6, int((count / max_day) * 74))
+        by = 148 - bar_h
+        fill = "#3FB950" if count > 0 else "#21262D"
+        spark_bars.append(
+            f'<rect x="{bx}" y="{by}" width="18" height="{bar_h}" rx="4" fill="{fill}"/>'
+            f'<text x="{bx + 9}" y="164" fill="#8B949E" font-family="ui-monospace, monospace" font-size="9.5" text-anchor="middle">{day_label}</text>'
+        )
+
+    return f"""<svg width="960" height="205" viewBox="0 0 960 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="205" rx="14" fill="#0D1117"/>
+  <rect x="0.75" y="0.75" width="958.5" height="203.5" rx="13.25" stroke="#30363D" stroke-width="1.5"/>
+
+  <!-- Section 1: KPI Cards -->
+  <text x="28" y="34" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">ENGINEERING METRICS</text>
+
+  <g transform="translate(28, 52)">
+    <rect x="0" y="0" width="88" height="114" rx="10" fill="#161B22" stroke="#30363D"/>
+    <text x="44" y="48" fill="#F0F6FC" font-family="system-ui, sans-serif" font-size="26" font-weight="800" text-anchor="middle">{public_repos}</text>
+    <text x="44" y="76" fill="#8B949E" font-family="system-ui, sans-serif" font-size="11.5" text-anchor="middle">Public</text>
+    <text x="44" y="92" fill="#8B949E" font-family="system-ui, sans-serif" font-size="11.5" text-anchor="middle">Repos</text>
+
+    <rect x="98" y="0" width="88" height="114" rx="10" fill="#161B22" stroke="#30363D"/>
+    <text x="142" y="48" fill="#D29922" font-family="system-ui, sans-serif" font-size="26" font-weight="800" text-anchor="middle">{total_stars}</text>
+    <text x="142" y="76" fill="#8B949E" font-family="system-ui, sans-serif" font-size="11.5" text-anchor="middle">Total</text>
+    <text x="142" y="92" fill="#8B949E" font-family="system-ui, sans-serif" font-size="11.5" text-anchor="middle">Stars</text>
+
+    <rect x="196" y="0" width="88" height="114" rx="10" fill="#161B22" stroke="#30363D"/>
+    <text x="240" y="48" fill="#3FB950" font-family="system-ui, sans-serif" font-size="26" font-weight="800" text-anchor="middle">{followers}</text>
+    <text x="240" y="76" fill="#8B949E" font-family="system-ui, sans-serif" font-size="11.5" text-anchor="middle">GitHub</text>
+    <text x="240" y="92" fill="#8B949E" font-family="system-ui, sans-serif" font-size="11.5" text-anchor="middle">Followers</text>
+  </g>
+
+  <line x1="322" y1="26" x2="322" y2="178" stroke="#21262D" stroke-width="1.5"/>
+
+  <!-- Section 2: Language Distribution Bar Chart -->
+  <text x="340" y="34" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">LANGUAGE DISTRIBUTION</text>
+  <text x="340" y="56" fill="#8B949E" font-family="system-ui, sans-serif" font-size="12">Codebase share across owned repositories</text>
+  <rect x="340" y="76" width="340" height="14" rx="3" fill="#161B22"/>
+  {''.join(bar_rects)}
+  {''.join(legend_items)}
+
+  <line x1="700" y1="26" x2="700" y2="178" stroke="#21262D" stroke-width="1.5"/>
+
+  <!-- Section 3: 7-Day Activity Chart -->
+  <text x="720" y="34" fill="#BC8CFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">7-DAY ACTIVITY</text>
+  <text x="720" y="56" fill="#8B949E" font-family="system-ui, sans-serif" font-size="12">Recent public events</text>
+  {''.join(spark_bars)}
+
+  <text x="932" y="191" fill="#484F58" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">Synced: {synced_date}</text>
+</svg>
+"""
+
+
+def sync_svg_asset(svg_path, new_svg, marker_name, alt_text, readme_text):
+    os.makedirs(os.path.dirname(svg_path), exist_ok=True)
     old_svg = ""
     if os.path.exists(svg_path):
         with open(svg_path, "r", encoding="utf-8") as f:
@@ -108,38 +204,38 @@ def sync_header_svg(user, readme_text):
         with open(svg_path, "w", encoding="utf-8") as f:
             f.write(new_svg)
         version_tag = hashlib.sha1(new_svg.encode("utf-8")).hexdigest()[:8]
-        header_block = f"""<!-- HEADER:START -->
+        block = f"""<!-- {marker_name}:START -->
 <p align="center">
-  <img src="./assets/header.svg?v={version_tag}" alt="Yohannes Mesfin — Recruiter Profile Banner" width="100%" />
+  <img src="./{svg_path}?v={version_tag}" alt="{alt_text}" width="100%" />
 </p>
-<!-- HEADER:END -->"""
+<!-- {marker_name}:END -->"""
         readme_text = re.sub(
-            r"<!-- HEADER:START -->.*?<!-- HEADER:END -->",
-            header_block,
+            rf"<!-- {marker_name}:START -->.*?<!-- {marker_name}:END -->",
+            block,
             readme_text,
             flags=re.DOTALL,
         )
-
     return readme_text
 
 
 def build_featured_cards_html(project_repos):
-    # Prioritize repos tagged with topic 'featured', then fill with top starred / recently pushed
-    tagged = [r for r in project_repos if "featured" in [t.lower() for t in r.get("topics", [])]]
+    tagged = [
+        r for r in project_repos if "featured" in [t.lower() for t in r.get("topics", [])]
+    ]
     others = [r for r in project_repos if r not in tagged]
 
-    tagged_sorted = sorted(
-        tagged,
-        key=lambda r: (r.get("stargazers_count", 0), r.get("pushed_at", "")),
-        reverse=True,
-    )
-    others_sorted = sorted(
-        others,
-        key=lambda r: (r.get("stargazers_count", 0), r.get("pushed_at", "")),
-        reverse=True,
-    )
-
-    cards_data = (tagged_sorted + others_sorted)[:4]
+    cards_data = (
+        sorted(
+            tagged,
+            key=lambda r: (r.get("stargazers_count", 0), r.get("pushed_at", "")),
+            reverse=True,
+        )
+        + sorted(
+            others,
+            key=lambda r: (r.get("stargazers_count", 0), r.get("pushed_at", "")),
+            reverse=True,
+        )
+    )[:4]
 
     if not cards_data:
         return """<!-- FEATURED_PROJECTS:START -->
@@ -153,30 +249,45 @@ def build_featured_cards_html(project_repos):
         for r in pair:
             name = html.escape(r["name"])
             url = r["html_url"]
-            desc = html.escape(r.get("description") or "Production-ready repository built with modern engineering practices.")
+            desc = html.escape(
+                r.get("description")
+                or "Production-ready repository built with modern engineering practices."
+            )
             stars = r.get("stargazers_count", 0)
-            star_str = f" &nbsp;⭐ <b>{stars}</b>" if stars > 0 else ""
+            star_badge = (
+                f' &nbsp;<img src="https://img.shields.io/badge/Stars-{stars}-161B22?style=flat-square&logo=github&logoColor=D29922" alt="Stars" />'
+                if stars > 0
+                else ""
+            )
             updated = format_date(r.get("pushed_at"))
 
-            # Build tech tags from primary language + GitHub topics (excluding 'featured')
             tags = []
             if r.get("language"):
                 tags.append(r["language"])
             for t in r.get("topics", []):
-                if t.lower() != "featured" and t.lower() != (r.get("language") or "").lower():
+                if (
+                    t.lower() != "featured"
+                    and t.lower() != (r.get("language") or "").lower()
+                ):
                     tags.append(t)
             if not tags:
                 tags = ["Code"]
-            tags_html = " &nbsp; ".join(f"<code>{html.escape(t)}</code>" for t in tags[:4])
+            tags_html = " &nbsp; ".join(
+                f"<code>{html.escape(t)}</code>" for t in tags[:4]
+            )
 
             homepage = r.get("homepage")
-            live_link = f' &nbsp;•&nbsp; <a href="{html.escape(homepage)}">Live Demo ↗</a>' if homepage else ""
+            live_link = (
+                f' &nbsp;|&nbsp; <a href="{html.escape(homepage)}">Live Demo</a>'
+                if homepage
+                else ""
+            )
 
             cells.append(f"""    <td width="50%" valign="top">
-      <h4>📦 <a href="{url}">{name}</a>{star_str}</h4>
+      <h4><a href="{url}">{name}</a>{star_badge}</h4>
       <p>{desc}</p>
       <p>{tags_html}</p>
-      <sub>Updated: {updated}{live_link}</sub>
+      <sub>Last updated: {updated}{live_link}</sub>
     </td>""")
 
         if len(cells) == 1:
@@ -197,7 +308,7 @@ def main():
         f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner&sort=pushed"
     )
     events = fetch_json(
-        f"https://api.github.com/users/{USERNAME}/events/public?per_page=30"
+        f"https://api.github.com/users/{USERNAME}/events/public?per_page=60"
     )
 
     own_repos = [r for r in repos if not r.get("fork")]
@@ -213,21 +324,38 @@ def main():
 
     total_stars = sum(r.get("stargazers_count", 0) for r in own_repos)
 
+    # Calculate language percentages for chart
     lang_counts = {}
     for r in own_repos:
         lang = r.get("language")
         if lang:
             lang_counts[lang] = lang_counts.get(lang, 0) + 1
 
-    top_langs = (
-        " • ".join(
-            lang
-            for lang, _ in sorted(
-                lang_counts.items(), key=lambda x: x[1], reverse=True
-            )[:4]
-        )
-        or "Python • Go • JavaScript • SQL"
-    )
+    if not lang_counts:
+        lang_counts = {"Python": 5, "Go": 3, "JavaScript": 3, "SQL": 2}
+
+    sorted_langs = sorted(lang_counts.items(), key=lambda x: x[1], reverse=True)[:5]
+    total_lang_repos = sum(c for _, c in sorted_langs) or 1
+    lang_percentages = [
+        (lang, round((count / total_lang_repos) * 100, 1))
+        for lang, count in sorted_langs
+    ]
+
+    # Calculate 7-day activity counts for bar chart
+    now = datetime.now(timezone.utc)
+    daily_counts = {}
+    for offset in range(6, -1, -1):
+        day = (now - timedelta(days=offset)).strftime("%a")
+        daily_counts[day] = 0
+
+    for ev in events:
+        created = ev.get("created_at")
+        if created:
+            ev_dt = datetime.fromisoformat(created.replace("Z", "+00:00"))
+            if (now - ev_dt).days < 7:
+                day_key = ev_dt.strftime("%a")
+                if day_key in daily_counts:
+                    daily_counts[day_key] += 1
 
     repo_rows = []
     for r in recent_repos:
@@ -236,10 +364,10 @@ def main():
         desc = (r.get("description") or "Active repository").replace("|", "-")
         lang = r.get("language") or "Code"
         stars = r.get("stargazers_count", 0)
-        badge = f" ⭐ `{stars}`" if stars > 0 else ""
+        star_txt = f" (`{stars}★`)" if stars > 0 else ""
         pushed = format_date(r.get("pushed_at"))
         repo_rows.append(
-            f"| [**{name}**]({url}){badge} | {desc} | `{lang}` | {pushed} |"
+            f"| [**{name}**]({url}){star_txt} | {desc} | `{lang}` | {pushed} |"
         )
 
     if not repo_rows:
@@ -260,45 +388,41 @@ def main():
             if commits:
                 msg = commits[-1]["message"].splitlines()[0][:72]
                 activity.append(
-                    f"- 🔨 Pushed **`{msg}`** to [**{repo_short}**]({repo_url}) *({date_str})*"
+                    f"- **[Push]** `{msg}` in [**{repo_short}**]({repo_url}) — *{date_str}*"
                 )
             else:
                 activity.append(
-                    f"- 🔨 Pushed updates to [**{repo_short}**]({repo_url}) *({date_str})*"
+                    f"- **[Push]** Updated [**{repo_short}**]({repo_url}) — *{date_str}*"
                 )
         elif (
             ev_type == "CreateEvent"
             and ev.get("payload", {}).get("ref_type") == "repository"
         ):
             activity.append(
-                f"- ✨ Created repository [**{repo_short}**]({repo_url}) *({date_str})*"
+                f"- **[New Repo]** Created [**{repo_short}**]({repo_url}) — *{date_str}*"
             )
         elif ev_type == "PullRequestEvent":
             action = ev.get("payload", {}).get("action", "updated")
             activity.append(
-                f"- 🔀 {action.capitalize()} pull request in [**{repo_short}**]({repo_url}) *({date_str})*"
+                f"- **[PR]** {action.capitalize()} pull request in [**{repo_short}**]({repo_url}) — *{date_str}*"
             )
 
         if len(activity) >= 5:
             break
 
     if not activity:
-        activity.append("- 🚀 Ready for upcoming commits and open-source contributions!")
+        activity.append("- **[Ready]** Configured for upcoming commits and open-source contributions.")
 
-    synced_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    synced_at = now.strftime("%Y-%m-%d %H:%M UTC")
+    synced_short = now.strftime("%b %d, %Y")
 
     live_section = f"""<!-- LIVE_PROFILE:START -->
-### 📊 Live Engineering Metrics
-| Public Repositories | Total Stars | Followers | Primary Languages |
-| :---: | :---: | :---: | :--- |
-| `{user.get('public_repos', 0)}` | `{total_stars}` | `{user.get('followers', 0)}` | `{top_langs}` |
-
-### 🚀 Recently Pushed Repositories
+### <img src="https://img.shields.io/badge/-Recently_Pushed_Repositories-0D1117?style=flat-square&logo=git&logoColor=FFA657" alt="Recent Repos" />
 | Repository | Description | Stack | Updated |
 | :--- | :--- | :---: | :---: |
 {chr(10).join(repo_rows)}
 
-### ⚡ Latest Commit & Push Activity
+### <img src="https://img.shields.io/badge/-Latest_Commit_%26_Push_Activity-0D1117?style=flat-square&logo=githubactions&logoColor=58A6FF" alt="Activity" />
 {chr(10).join(activity)}
 
 <sub><i>Auto-synced via GitHub Actions • Last updated: {synced_at}</i></sub>
@@ -309,7 +433,27 @@ def main():
     with open("README.md", "r", encoding="utf-8") as f:
         readme = f.read()
 
-    readme = sync_header_svg(user, readme)
+    readme = sync_svg_asset(
+        "assets/header.svg",
+        build_header_svg(user),
+        "HEADER",
+        "Yohannes Mesfin — Recruiter Profile Banner",
+        readme,
+    )
+    readme = sync_svg_asset(
+        "assets/stats-chart.svg",
+        build_stats_chart_svg(
+            user.get("public_repos", 0),
+            total_stars,
+            user.get("followers", 0),
+            lang_percentages,
+            daily_counts,
+            synced_short,
+        ),
+        "STATS_CHART",
+        "Live Engineering Metrics & Language Chart",
+        readme,
+    )
     readme = re.sub(
         r"<!-- FEATURED_PROJECTS:START -->.*?<!-- FEATURED_PROJECTS:END -->",
         featured_section,
