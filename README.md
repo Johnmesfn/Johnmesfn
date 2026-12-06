@@ -56,19 +56,48 @@
 ### <img src="https://img.shields.io/badge/-Featured_Engineering_Projects-0D1117?style=for-the-badge&logo=github&logoColor=58A6FF" alt="Featured Projects" />
 
 <!-- FEATURED_PROJECTS:START -->
-<p><i>Syncing featured repositories...</i></p>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Johnmesfn/tiny-time-ago">tiny-time-ago</a></h4>
+      <p><img src="https://img.shields.io/badge/TypeScript-161B22?style=flat-square&logo=typescript&logoColor=58A6FF" alt="TypeScript" /> <img src="https://img.shields.io/badge/Stars-2-161B22?style=flat-square&logo=github&logoColor=D29922" alt="Stars" /> &nbsp; </p>
+      <p>Production-ready repository built with clean architecture and automated tests.</p>
+      <sub>Updated Nov 23, 2026</sub>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Johnmesfn/geez-utils">geez-utils</a></h4>
+      <p><img src="https://img.shields.io/badge/Go-161B22?style=flat-square&logo=go&logoColor=58A6FF" alt="Go" /> &nbsp; </p>
+      <p>Production-ready repository built with clean architecture and automated tests.</p>
+      <sub>Updated Dec 04, 2026</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Johnmesfn/portfolio">portfolio</a></h4>
+      <p><img src="https://img.shields.io/badge/JavaScript-161B22?style=flat-square&logo=javascript&logoColor=58A6FF" alt="JavaScript" /> &nbsp; </p>
+      <p>Production-ready repository built with clean architecture and automated tests.</p>
+      <sub>Updated Nov 10, 2026</sub>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Johnmesfn/automation-project">automation-project</a></h4>
+      <p><img src="https://img.shields.io/badge/Code-161B22?style=flat-square&logo=code&logoColor=58A6FF" alt="Code" /> &nbsp; </p>
+      <p>Production-ready repository built with clean architecture and automated tests.</p>
+      <sub>Updated Mar 04, 2026</sub>
+    </td>
+  </tr>
+</table>
 <!-- FEATURED_PROJECTS:END -->
 
 <br />
 
 <!-- STATS_CHART:START -->
 <p align="center">
-  <img src="./assets/stats-chart.svg?v=37727391" alt="Live Engineering Metrics & Language Chart" width="100%" />
+  <img src="./assets/stats-chart.svg?v=9b872acd" alt="Live Engineering Metrics & Language Chart" width="100%" />
 </p>
 <!-- STATS_CHART:END -->
 
 <!-- ACTIVITY_CARD:START -->
 <p align="center">
-  <img src="./assets/activity-card.svg?v=1" alt="Recent Repositories & Live Commit Feed" width="100%" />
+  <img src="./assets/activity-card.svg?v=e2fbf21f" alt="Recent Repositories & Live Commit Feed" width="100%" />
 </p>
 <!-- ACTIVITY_CARD:END -->
