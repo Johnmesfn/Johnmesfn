@@ -3,6 +3,7 @@ import html
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -29,14 +30,18 @@ def format_date(iso_timestamp):
     return dt.strftime("%b %d, %Y")
 
 
+def truncate(text, max_len):
+    text = " ".join((text or "").split())
+    return text if len(text) <= max_len else text[: max_len - 1].rstrip() + "…"
+
+
 def build_header_svg(user):
     raw_bio = (
         user.get("bio")
         or "BSc Computer Science | Addis Ababa, Ethiopia (UTC+3 / EMEA) | FinTech, ERP & Cloud Systems"
     )
-    clean_bio = " ".join(raw_bio.split())[:92]
-    bio = html.escape(clean_bio)
-    location = html.escape((user.get("location") or "Addis Ababa, Ethiopia")[:32])
+    bio = html.escape(truncate(raw_bio, 92))
+    location = html.escape(truncate(user.get("location") or "Addis Ababa, Ethiopia", 32))
 
     return f"""<svg width="960" height="230" viewBox="0 0 960 230" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -107,7 +112,6 @@ def build_stats_chart_svg(public_repos, total_stars, followers, lang_percentages
     }
     fallback_palette = ["#58A6FF", "#3FB950", "#D29922", "#BC8CFF", "#FF7B72"]
 
-    # Build stacked horizontal bar chart for languages
     bar_x = 340
     total_bar_w = 340
     bar_rects = []
@@ -133,12 +137,9 @@ def build_stats_chart_svg(public_repos, total_stars, followers, lang_percentages
             f'<text x="{lx + 18}" y="{ly}" fill="#C9D1D9" font-family="system-ui, sans-serif" font-size="12.5" font-weight="500">{html.escape(lang)} <tspan fill="#8B949E">({pct}%)</tspan></text>'
         )
 
-    # Build 7-day activity sparkline bar chart on the right
-    max_day = max(daily_counts.values()) if daily_counts else 1
-    max_day = max(max_day, 1)
+    max_day = max(max(daily_counts.values()) if daily_counts else 1, 1)
     spark_bars = []
-    sorted_days = sorted(daily_counts.items())
-    for i, (day_label, count) in enumerate(sorted_days):
+    for i, (day_label, count) in enumerate(daily_counts.items()):
         bx = 720 + (i * 30)
         bar_h = max(6, int((count / max_day) * 74))
         by = 148 - bar_h
@@ -152,7 +153,6 @@ def build_stats_chart_svg(public_repos, total_stars, followers, lang_percentages
   <rect width="960" height="205" rx="14" fill="#0D1117"/>
   <rect x="0.75" y="0.75" width="958.5" height="203.5" rx="13.25" stroke="#30363D" stroke-width="1.5"/>
 
-  <!-- Section 1: KPI Cards -->
   <text x="28" y="34" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">ENGINEERING METRICS</text>
 
   <g transform="translate(28, 52)">
@@ -174,7 +174,6 @@ def build_stats_chart_svg(public_repos, total_stars, followers, lang_percentages
 
   <line x1="322" y1="26" x2="322" y2="178" stroke="#21262D" stroke-width="1.5"/>
 
-  <!-- Section 2: Language Distribution Bar Chart -->
   <text x="340" y="34" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">LANGUAGE DISTRIBUTION</text>
   <text x="340" y="56" fill="#8B949E" font-family="system-ui, sans-serif" font-size="12">Codebase share across owned repositories</text>
   <rect x="340" y="76" width="340" height="14" rx="3" fill="#161B22"/>
@@ -183,12 +182,86 @@ def build_stats_chart_svg(public_repos, total_stars, followers, lang_percentages
 
   <line x1="700" y1="26" x2="700" y2="178" stroke="#21262D" stroke-width="1.5"/>
 
-  <!-- Section 3: 7-Day Activity Chart -->
   <text x="720" y="34" fill="#BC8CFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">7-DAY ACTIVITY</text>
   <text x="720" y="56" fill="#8B949E" font-family="system-ui, sans-serif" font-size="12">Recent public events</text>
   {''.join(spark_bars)}
 
   <text x="932" y="191" fill="#484F58" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">Synced: {synced_date}</text>
+</svg>
+"""
+
+
+def build_activity_card_svg(recent_repos, activity_items, synced_at):
+    lang_colors = {
+        "Python": "#3572A5",
+        "Go": "#00ADD8",
+        "JavaScript": "#F1E05A",
+        "TypeScript": "#3178C6",
+        "SQL": "#E38C00",
+        "HTML": "#E34C26",
+        "CSS": "#563D7C",
+        "Shell": "#89E051",
+    }
+
+    # Left Column: Recently Pushed Repositories (4 sleek mini-cards)
+    repo_cards = []
+    for idx, r in enumerate(recent_repos[:4]):
+        y = 58 + (idx * 58)
+        name = html.escape(truncate(r["name"], 24))
+        desc = html.escape(truncate(r.get("description") or "Active repository", 46))
+        lang = r.get("language") or "Code"
+        l_color = lang_colors.get(lang, "#58A6FF")
+        updated = format_date(r.get("pushed_at"))
+        repo_cards.append(f"""  <g transform="translate(28, {y})">
+    <rect x="0" y="0" width="415" height="48" rx="8" fill="#161B22" stroke="#30363D"/>
+    <circle cx="16" cy="17" r="4.5" fill="{l_color}"/>
+    <text x="28" y="21" fill="#58A6FF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">{name}</text>
+    <text x="402" y="21" fill="#8B949E" font-family="ui-monospace, monospace" font-size="10.5" text-anchor="end">{updated}</text>
+    <text x="16" y="38" fill="#8B949E" font-family="system-ui, sans-serif" font-size="11.5">{desc}</text>
+  </g>""")
+
+    if not repo_cards:
+        repo_cards.append(
+            '<text x="28" y="90" fill="#8B949E" font-family="system-ui, sans-serif" font-size="13">Push a public repository to display recent updates here.</text>'
+        )
+
+    # Right Column: Visual Git Commit Timeline (4 timeline nodes)
+    timeline_nodes = []
+    items = activity_items[:4]
+    if len(items) > 1:
+        line_end = 74 + ((len(items) - 1) * 58)
+        timeline_nodes.append(
+            f'<line x1="494" y1="74" x2="494" y2="{line_end}" stroke="#30363D" stroke-width="2"/>'
+        )
+
+    for idx, item in enumerate(items):
+        y = 58 + (idx * 58)
+        dot_color = item["color"]
+        repo_label = html.escape(truncate(item["repo"], 20))
+        date_label = html.escape(item["date"])
+        msg_label = html.escape(truncate(item["message"], 48))
+
+        timeline_nodes.append(f"""  <g transform="translate(486, {y})">
+    <circle cx="8" cy="16" r="5" fill="#0D1117" stroke="{dot_color}" stroke-width="2.5"/>
+    <rect x="24" y="0" width="422" height="48" rx="8" fill="#161B22" stroke="#30363D"/>
+    <text x="38" y="20" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">{repo_label}</text>
+    <text x="432" y="20" fill="#8B949E" font-family="ui-monospace, monospace" font-size="10.5" text-anchor="end">{date_label}</text>
+    <text x="38" y="38" fill="#C9D1D9" font-family="system-ui, sans-serif" font-size="11.5">{msg_label}</text>
+  </g>""")
+
+    return f"""<svg width="960" height="312" viewBox="0 0 960 312" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="312" rx="14" fill="#0D1117"/>
+  <rect x="0.75" y="0.75" width="958.5" height="310.5" rx="13.25" stroke="#30363D" stroke-width="1.5"/>
+
+  <text x="28" y="36" fill="#FFA657" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">RECENTLY PUSHED REPOSITORIES</text>
+  {''.join(repo_cards)}
+
+  <line x1="464" y1="24" x2="464" y2="288" stroke="#21262D" stroke-width="1.5"/>
+
+  <text x="486" y="36" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">LIVE COMMIT &amp; PUSH TIMELINE</text>
+  {''.join(timeline_nodes)}
+
+  <text x="932" y="298" fill="#484F58" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">Auto-synced via GitHub Actions • {synced_at}</text>
 </svg>
 """
 
@@ -250,44 +323,45 @@ def build_featured_cards_html(project_repos):
             name = html.escape(r["name"])
             url = r["html_url"]
             desc = html.escape(
-                r.get("description")
-                or "Production-ready repository built with modern engineering practices."
+                truncate(
+                    r.get("description")
+                    or "Production-ready repository built with clean architecture and automated tests.",
+                    135,
+                )
             )
+            lang = r.get("language") or "Code"
+            lang_enc = urllib.parse.quote(lang)
+            lang_badge = f'<img src="https://img.shields.io/badge/{lang_enc}-161B22?style=flat-square&logo={lang.lower()}&logoColor=58A6FF" alt="{html.escape(lang)}" />'
+
             stars = r.get("stargazers_count", 0)
             star_badge = (
-                f' &nbsp;<img src="https://img.shields.io/badge/Stars-{stars}-161B22?style=flat-square&logo=github&logoColor=D29922" alt="Stars" />'
+                f' <img src="https://img.shields.io/badge/Stars-{stars}-161B22?style=flat-square&logo=github&logoColor=D29922" alt="Stars" />'
                 if stars > 0
                 else ""
             )
             updated = format_date(r.get("pushed_at"))
 
-            tags = []
-            if r.get("language"):
-                tags.append(r["language"])
-            for t in r.get("topics", []):
-                if (
-                    t.lower() != "featured"
-                    and t.lower() != (r.get("language") or "").lower()
-                ):
-                    tags.append(t)
-            if not tags:
-                tags = ["Code"]
-            tags_html = " &nbsp; ".join(
-                f"<code>{html.escape(t)}</code>" for t in tags[:4]
+            topics = [
+                t
+                for t in r.get("topics", [])
+                if t.lower() != "featured" and t.lower() != lang.lower()
+            ][:3]
+            topic_pills = " ".join(
+                f"<code>{html.escape(t)}</code>" for t in topics
             )
 
             homepage = r.get("homepage")
             live_link = (
-                f' &nbsp;|&nbsp; <a href="{html.escape(homepage)}">Live Demo</a>'
+                f' &nbsp;•&nbsp; <a href="{html.escape(homepage)}"><b>Live Demo ↗</b></a>'
                 if homepage
                 else ""
             )
 
             cells.append(f"""    <td width="50%" valign="top">
-      <h4><a href="{url}">{name}</a>{star_badge}</h4>
+      <h4><a href="{url}">{name}</a></h4>
+      <p>{lang_badge}{star_badge} &nbsp; {topic_pills}</p>
       <p>{desc}</p>
-      <p>{tags_html}</p>
-      <sub>Last updated: {updated}{live_link}</sub>
+      <sub>Updated {updated}{live_link}</sub>
     </td>""")
 
         if len(cells) == 1:
@@ -320,11 +394,10 @@ def main():
         project_repos,
         key=lambda r: r.get("pushed_at", ""),
         reverse=True,
-    )[:5]
+    )[:4]
 
     total_stars = sum(r.get("stargazers_count", 0) for r in own_repos)
 
-    # Calculate language percentages for chart
     lang_counts = {}
     for r in own_repos:
         lang = r.get("language")
@@ -341,7 +414,6 @@ def main():
         for lang, count in sorted_langs
     ]
 
-    # Calculate 7-day activity counts for bar chart
     now = datetime.now(timezone.utc)
     daily_counts = {}
     for offset in range(6, -1, -1):
@@ -357,78 +429,65 @@ def main():
                 if day_key in daily_counts:
                     daily_counts[day_key] += 1
 
-    repo_rows = []
-    for r in recent_repos:
-        name = r["name"]
-        url = r["html_url"]
-        desc = (r.get("description") or "Active repository").replace("|", "-")
-        lang = r.get("language") or "Code"
-        stars = r.get("stargazers_count", 0)
-        star_txt = f" (`{stars}★`)" if stars > 0 else ""
-        pushed = format_date(r.get("pushed_at"))
-        repo_rows.append(
-            f"| [**{name}**]({url}){star_txt} | {desc} | `{lang}` | {pushed} |"
-        )
-
-    if not repo_rows:
-        repo_rows.append(
-            "| *No public project repos yet* | Push a project to populate automatically | `-` | `-` |"
-        )
-
-    activity = []
+    activity_items = []
     for ev in events:
         ev_type = ev.get("type")
-        repo_full = ev["repo"]["name"]
-        repo_short = repo_full.split("/")[-1]
-        repo_url = f"https://github.com/{repo_full}"
+        repo_short = ev["repo"]["name"].split("/")[-1]
         date_str = format_date(ev.get("created_at"))
 
         if ev_type == "PushEvent":
             commits = ev.get("payload", {}).get("commits", [])
-            if commits:
-                msg = commits[-1]["message"].splitlines()[0][:72]
-                activity.append(
-                    f"- **[Push]** `{msg}` in [**{repo_short}**]({repo_url}) — *{date_str}*"
-                )
-            else:
-                activity.append(
-                    f"- **[Push]** Updated [**{repo_short}**]({repo_url}) — *{date_str}*"
-                )
+            msg = (
+                commits[-1]["message"].splitlines()[0]
+                if commits
+                else "Pushed branch updates"
+            )
+            activity_items.append(
+                {
+                    "repo": repo_short,
+                    "date": date_str,
+                    "message": msg,
+                    "color": "#3FB950",
+                }
+            )
         elif (
             ev_type == "CreateEvent"
             and ev.get("payload", {}).get("ref_type") == "repository"
         ):
-            activity.append(
-                f"- **[New Repo]** Created [**{repo_short}**]({repo_url}) — *{date_str}*"
+            activity_items.append(
+                {
+                    "repo": repo_short,
+                    "date": date_str,
+                    "message": "Created new repository",
+                    "color": "#58A6FF",
+                }
             )
         elif ev_type == "PullRequestEvent":
-            action = ev.get("payload", {}).get("action", "updated")
-            activity.append(
-                f"- **[PR]** {action.capitalize()} pull request in [**{repo_short}**]({repo_url}) — *{date_str}*"
+            action = ev.get("payload", {}).get("action", "updated").capitalize()
+            activity_items.append(
+                {
+                    "repo": repo_short,
+                    "date": date_str,
+                    "message": f"{action} pull request",
+                    "color": "#A371F7",
+                }
             )
 
-        if len(activity) >= 5:
+        if len(activity_items) >= 4:
             break
 
-    if not activity:
-        activity.append("- **[Ready]** Configured for upcoming commits and open-source contributions.")
+    if not activity_items:
+        activity_items.append(
+            {
+                "repo": USERNAME,
+                "date": now.strftime("%b %d, %Y"),
+                "message": "Automated profile dashboard initialized",
+                "color": "#3FB950",
+            }
+        )
 
     synced_at = now.strftime("%Y-%m-%d %H:%M UTC")
     synced_short = now.strftime("%b %d, %Y")
-
-    live_section = f"""<!-- LIVE_PROFILE:START -->
-### <img src="https://img.shields.io/badge/-Recently_Pushed_Repositories-0D1117?style=flat-square&logo=git&logoColor=FFA657" alt="Recent Repos" />
-| Repository | Description | Stack | Updated |
-| :--- | :--- | :---: | :---: |
-{chr(10).join(repo_rows)}
-
-### <img src="https://img.shields.io/badge/-Latest_Commit_%26_Push_Activity-0D1117?style=flat-square&logo=githubactions&logoColor=58A6FF" alt="Activity" />
-{chr(10).join(activity)}
-
-<sub><i>Auto-synced via GitHub Actions • Last updated: {synced_at}</i></sub>
-<!-- LIVE_PROFILE:END -->"""
-
-    featured_section = build_featured_cards_html(project_repos)
 
     with open("README.md", "r", encoding="utf-8") as f:
         readme = f.read()
@@ -454,15 +513,16 @@ def main():
         "Live Engineering Metrics & Language Chart",
         readme,
     )
-    readme = re.sub(
-        r"<!-- FEATURED_PROJECTS:START -->.*?<!-- FEATURED_PROJECTS:END -->",
-        featured_section,
+    readme = sync_svg_asset(
+        "assets/activity-card.svg",
+        build_activity_card_svg(recent_repos, activity_items, synced_at),
+        "ACTIVITY_CARD",
+        "Recent Repositories & Live Commit Feed",
         readme,
-        flags=re.DOTALL,
     )
     readme = re.sub(
-        r"<!-- LIVE_PROFILE:START -->.*?<!-- LIVE_PROFILE:END -->",
-        live_section,
+        r"<!-- FEATURED_PROJECTS:START -->.*?<!-- FEATURED_PROJECTS:END -->",
+        build_featured_cards_html(project_repos),
         readme,
         flags=re.DOTALL,
     )

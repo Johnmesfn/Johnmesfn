@@ -2,15 +2,20 @@ name: Update Recruiter Profile
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "0 */2 * * *" # Runs every 2 hours ONLY on default branch (main)
   push:
     branches:
       - main
       - dev
-    paths-ignore:
-      - "README.md"
-      - "assets/*.svg"
+    paths:
+      - "scripts/**"
+      - ".github/workflows/**"
   workflow_dispatch:
+
+# Prevents two runs from colliding on the same branch
+concurrency:
+  group: profile-sync-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -27,15 +32,18 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Generate visual charts & sync live profile
+      - name: Generate visual cards & sync live profile
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/sync_recruiter_readme.py
 
-      - name: Commit updated README and SVG charts
+      - name: Commit updated README and SVG assets safely
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add README.md assets/*.svg
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: sync live recruiter profile and charts"
-          git push
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "chore: sync live recruiter profile"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push
+          fi
