@@ -7,6 +7,7 @@ on:
     branches: [main, dev]
     paths:
       - "scripts/**"
+      - "README.md"
       - ".github/workflows/profile-dashboard.yml"
   workflow_dispatch:
 
@@ -60,8 +61,14 @@ jobs:
               echo "### Portfolio synced (push attempt ${attempt})" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
+            [ "$attempt" -lt 3 ] || break
             echo "Push rejected — rebasing onto origin/${GITHUB_REF_NAME} (attempt ${attempt}/3)"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git fetch origin "${GITHUB_REF_NAME}"
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              git rebase --abort
+              echo "::error::Rebase conflict on ${GITHUB_REF_NAME}; aborting cleanly."
+              exit 1
+            fi
             sleep $((attempt * 5))
           done
 

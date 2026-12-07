@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Engineering Portfolio Dashboard - generates dual-theme (dark/light) SVG cards + README sections.
-
-Design rules:
-- Stdlib only - nothing to pip-install in CI.
-- Deterministic - same GitHub data => byte-identical files => no commit churn.
-- The "Updated" footer only advances when real content changes.
-- README marker blocks are always rebuilt (self-healing, incl. ?v= cache busting).
-- Every card ships in dark + light; the README picks via prefers-color-scheme.
-"""
+"""Generate dual-theme SVG dashboard cards and sync README marker blocks."""
 
 import hashlib
 import html
@@ -34,7 +26,6 @@ if TOKEN:
     HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
 STAMP = "@@SYNCED@@"
-
 MONO = "ui-monospace, SFMono-Regular, Menlo, monospace"
 SANS = "system-ui, -apple-system, Segoe UI, sans-serif"
 STAR_POINTS = "0.00,-7.00 1.76,-2.43 6.66,-2.16 2.85,0.93 4.11,5.66 0.00,3.00 -4.11,5.66 -2.85,0.93 -6.66,-2.16 -1.76,-2.43"
@@ -70,6 +61,7 @@ FALLBACK_PALETTE = ["#58A6FF", "#3FB950", "#D29922", "#BC8CFF", "#FF7B72"]
 
 
 def fetch_json(url, retries=3):
+    # Retry on rate limits and transient server errors.
     for attempt in range(1, retries + 1):
         try:
             req = urllib.request.Request(url, headers=HEADERS)
@@ -334,15 +326,17 @@ def build_activity_svg(t, recent_repos, activity_items):
         color = LANG_COLORS.get(lang, t["blue"])
         updated = format_date(r.get("pushed_at"))
         stars = r.get("stargazers_count", 0)
-        right = (
-            f'<tspan fill="{t["yellow"]}">★ {stars}</tspan><tspan fill="{t["muted"]}"> · {updated}</tspan>'
-            if stars else f'<tspan fill="{t["muted"]}">{updated}</tspan>'
+        # Star icon instead of a text glyph.
+        star_svg = (
+            f'<g transform="translate(290, 16) scale(0.75)"><polygon points="{STAR_POINTS}" fill="{t["yellow"]}"/></g>'
+            f'<text x="299" y="21" fill="{t["yellow"]}" font-family="{MONO}" font-size="10.5">{stars}</text>'
+            if stars else ""
         )
         repo_cards.append(f"""  <g transform="translate(28, {y})">
     <rect x="0" y="0" width="415" height="48" rx="8" fill="{t['tile']}" stroke="{t['border']}"/>
     <circle cx="16" cy="17" r="4.5" fill="{color}"/>
     <text x="28" y="21" fill="{t['blue']}" font-family="{SANS}" font-size="13" font-weight="700">{name}</text>
-    <text x="402" y="21" font-family="{MONO}" font-size="10.5" text-anchor="end">{right}</text>
+    {star_svg}<text x="402" y="21" fill="{t['muted']}" font-family="{MONO}" font-size="10.5" text-anchor="end">{updated}</text>
     <text x="16" y="38" fill="{t['muted']}" font-family="{SANS}" font-size="11.5">{desc}</text>
   </g>""")
     if not repo_cards:
@@ -388,9 +382,10 @@ def build_activity_svg(t, recent_repos, activity_items):
 """
 
 
+# Only the real footers are normalized, never repo text.
 _FOOTER_RES = (
-    re.compile(r"(Updated )[^<]*"),
-    re.compile(rf"(github\.com/{USERNAME} • )[^<]*"),
+    re.compile(r'(text-anchor="end">Updated )[^<]*'),
+    re.compile(rf'(text-anchor="end">github\.com/{USERNAME} • )[^<]*'),
 )
 
 
@@ -403,14 +398,13 @@ def _normalize(svg):
 def sync_card_pair(name, marker, alt, build, readme, stamp, *args):
     os.makedirs("assets", exist_ok=True)
     paths = {th: f"assets/{name}-{th}.svg" for th in ("dark", "light")}
-    olds, contents = {}, {}
+    contents = {}
     changed = False
     for th, path in paths.items():
         old = None
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 old = f.read()
-        olds[th] = old
         skeleton = build(THEMES[th], *args)
         if old is None or _normalize(old) != _normalize(skeleton):
             changed = True
@@ -436,20 +430,23 @@ def sync_card_pair(name, marker, alt, build, readme, stamp, *args):
         f"</div>\n"
         f"<!-- {marker}:END -->"
     )
-    if f"<!-- {marker}:START -->" not in readme:
-        print(f"::warning::marker {marker}:START not found in README.md")
-    pattern = rf"<!-- {re.escape(marker)}:START -->.*?<!-- {re.escape(marker)}:END -->"
+    start, end = f"<!-- {marker}:START -->", f"<!-- {marker}:END -->"
+    # Self-heal: append the block if markers are missing.
+    if start not in readme or end not in readme:
+        print(f"::warning::marker {marker} missing in README.md — appending block")
+        return readme.rstrip() + "\n\n" + block + "\n", status
+    pattern = rf"{re.escape(start)}.*?{re.escape(end)}"
     return re.sub(pattern, lambda _m: block, readme, flags=re.DOTALL), status
 
 
-def build_featured_cards_html(project_repos):
+def build_featured_html(project_repos):
     tagged, others = [], []
     for r in project_repos:
         topics = {t.lower() for t in r.get("topics", [])}
         (tagged if "featured" in topics else others).append(r)
 
     def rank(r):
-        return (r.get("stargazers_count", 0), r.get("pushed_at", ""), r["name"])
+        return (r.get("stargazers_count", 0), r.get("pushed_at") or "", r["name"])
 
     pinned = {r["name"] for r in tagged}
     cards = (sorted(tagged, key=rank, reverse=True) + sorted(others, key=rank, reverse=True))[:4]
@@ -457,61 +454,53 @@ def build_featured_cards_html(project_repos):
     if not cards:
         return (
             "<!-- FEATURED_PROJECTS:START -->\n"
-            "<p><i>Add the <code>featured</code> topic to any public repository to pin it here automatically.</i></p>\n"
+            "<p><i>Add the <code>featured</code> topic to a public repository to pin it here.</i></p>\n"
             "<!-- FEATURED_PROJECTS:END -->"
         )
 
-    rows = []
-    for i in range(0, len(cards), 2):
-        cells = []
-        for r in cards[i : i + 2]:
-            pin_badge = (
-                ' &nbsp;<img src="https://img.shields.io/badge/PINNED-161B22?style=flat-square&logo=pinboard&logoColor=3FB950" alt="Pinned" />'
-                if r["name"] in pinned else ""
-            )
-            name = esc(r["name"])
-            url = esc(r["html_url"])
-            desc = esc(truncate(
-                r.get("description") or "No description yet - see the repository for details.",
-                135,
-            ))
-            lang = r.get("language") or "Code"
-            logo = LANG_LOGOS.get(lang)
-            logo_q = f"&logo={logo}&logoColor=58A6FF" if logo else ""
-            lang_badge = (
-                f'<img src="https://img.shields.io/badge/{shields_escape(lang)}-161B22'
-                f'?style=flat-square{logo_q}" alt="{esc(lang)}" />'
-            )
-            stars = r.get("stargazers_count", 0)
-            star_badge = (
-                f' <img src="https://img.shields.io/badge/Stars-{stars}-161B22'
-                f'?style=flat-square&logo=github&logoColor=D29922" alt="{stars} stars" />'
-                if stars else ""
-            )
-            topics = [t for t in r.get("topics", []) if t.lower() not in ("featured", lang.lower())][:3]
-            pills = " ".join(f"<code>{esc(t)}</code>" for t in topics)
-            updated = format_date(r.get("pushed_at"))
-            homepage = (r.get("homepage") or "").strip()
-            live = (
-                f' &nbsp;•&nbsp; <a href="{esc(homepage)}"><b>Live Demo ↗</b></a>'
-                if homepage.startswith(("https://", "http://")) else ""
-            )
-            cells.append(
-                f'    <td width="50%" valign="top">\n'
-                f'      <p><b><a href="{url}">{name}</a></b>{pin_badge}</p>\n'
-                f"      <p>{lang_badge}{star_badge} &nbsp; {pills}</p>\n"
-                f"      <p>{desc}</p>\n"
-                f"      <sub>Updated {updated}{live}</sub>\n"
-                f"    </td>"
-            )
-        if len(cells) == 1:
-            cells.append('    <td width="50%" valign="top"></td>')
-        rows.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
-
+    blocks = []
+    for r in cards:
+        name = esc(r["name"])
+        url = esc(r["html_url"])
+        desc = esc(truncate(
+            r.get("description") or "No description yet - see the repository for details.", 135,
+        ))
+        lang = r.get("language") or "Code"
+        logo = LANG_LOGOS.get(lang)
+        logo_q = f"&logo={logo}&logoColor=58A6FF" if logo else ""
+        lang_badge = (
+            f'<img src="https://img.shields.io/badge/{shields_escape(lang)}-161B22'
+            f'?style=flat-square{logo_q}" alt="{esc(lang)}" />'
+        )
+        stars = r.get("stargazers_count", 0)
+        star_badge = (
+            f' <img src="https://img.shields.io/badge/Stars-{stars}-161B22'
+            f'?style=flat-square&logo=github&logoColor=D29922" alt="{stars} stars" />'
+            if stars else ""
+        )
+        pin_badge = (
+            ' <img src="https://img.shields.io/badge/PINNED-161B22?style=flat-square&logo=pinboard&logoColor=3FB950" alt="Pinned" />'
+            if r["name"] in pinned else ""
+        )
+        topics = [t for t in r.get("topics", []) if t.lower() not in ("featured", lang.lower())][:3]
+        pills = " ".join(f"<code>{esc(t)}</code>" for t in topics)
+        homepage = (r.get("homepage") or "").strip()
+        live = (
+            f' · <a href="{esc(homepage)}"><b>Live Demo</b></a>'
+            if homepage.startswith(("https://", "http://")) else ""
+        )
+        blocks.append(
+            "<blockquote>\n"
+            f'<p><b><a href="{url}">{name}</a></b>{pin_badge}</p>\n'
+            f"<p>{lang_badge}{star_badge} {pills}</p>\n"
+            f"<p>{desc}</p>\n"
+            f"<p><sub>Updated {format_date(r.get('pushed_at'))}{live}</sub></p>\n"
+            "</blockquote>"
+        )
     return (
-        "<!-- FEATURED_PROJECTS:START -->\n<table>\n"
-        + "\n".join(rows)
-        + "\n</table>\n<!-- FEATURED_PROJECTS:END -->"
+        "<!-- FEATURED_PROJECTS:START -->\n"
+        + "\n".join(blocks)
+        + "\n<!-- FEATURED_PROJECTS:END -->"
     )
 
 
@@ -527,7 +516,7 @@ def main():
     own_repos = [r for r in repos if not r.get("fork")]
     project_repos = [r for r in own_repos if r["name"].lower() != USERNAME.lower()]
     recent_repos = sorted(
-        project_repos, key=lambda r: (r.get("pushed_at", ""), r["name"]), reverse=True
+        project_repos, key=lambda r: (r.get("pushed_at") or "", r["name"]), reverse=True
     )[:4]
     total_stars = sum(r.get("stargazers_count", 0) for r in own_repos)
     public_repos = user.get("public_repos", len(repos))
@@ -576,9 +565,10 @@ def main():
         if len(activity_items) >= 4:
             break
 
+    # Stable fallback date so quiet weeks produce zero commits.
     if not activity_items:
         activity_items.append(
-            {"repo": USERNAME, "date": now.strftime("%b %d, %Y"),
+            {"repo": USERNAME, "date": format_date(user.get("created_at")),
              "message": "Engineering workspace initialized", "color": "#3FB950"}
         )
 
@@ -586,28 +576,32 @@ def main():
         original = f.read()
     readme = original
     statuses = {}
+    stamp = now.strftime("%b %d, %Y")
 
     readme, statuses["Header"] = sync_card_pair(
         "header", "HEADER", "Yohannes Mesfin - Engineering Portfolio",
-        build_header_svg, readme, now.strftime("%b %d, %Y"), user,
+        build_header_svg, readme, stamp, user,
     )
     readme, statuses["Dashboard"] = sync_card_pair(
         "dashboard", "DASHBOARD", "Engineering Telemetry - Live Metrics, Languages & Activity",
-        build_dashboard_svg, readme, now.strftime("%b %d, %Y"),
+        build_dashboard_svg, readme, stamp,
         public_repos, total_stars, followers, lang_percentages, spark_days,
     )
     readme, statuses["Activity"] = sync_card_pair(
         "activity", "ACTIVITY_CARD", "Recent Repositories & Live Commit Feed",
-        build_activity_svg, readme, now.strftime("%b %d, %Y"),
-        recent_repos, activity_items,
+        build_activity_svg, readme, stamp, recent_repos, activity_items,
     )
 
     before = readme
-    readme = re.sub(
-        r"<!-- FEATURED_PROJECTS:START -->.*?<!-- FEATURED_PROJECTS:END -->",
-        lambda _m: build_featured_cards_html(project_repos),
-        readme, flags=re.DOTALL,
-    )
+    featured = build_featured_html(project_repos)
+    if "<!-- FEATURED_PROJECTS:START -->" in readme and "<!-- FEATURED_PROJECTS:END -->" in readme:
+        readme = re.sub(
+            r"<!-- FEATURED_PROJECTS:START -->.*?<!-- FEATURED_PROJECTS:END -->",
+            lambda _m: featured, readme, flags=re.DOTALL,
+        )
+    else:
+        print("::warning::FEATURED_PROJECTS markers missing in README.md — appending block")
+        readme = readme.rstrip() + "\n\n" + featured + "\n"
     statuses["Featured projects"] = "updated" if readme != before else "unchanged"
 
     if readme != original:
