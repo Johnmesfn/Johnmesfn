@@ -1,0 +1,41 @@
+name: Update Recruiter Profile
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  push:
+    branches:
+      - main
+      - dev
+    paths-ignore:
+      - "README.md"
+      - "assets/header.svg"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate header SVG & sync live profile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync_recruiter_readme.py
+
+      - name: Commit updated README and header SVG
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add README.md assets/header.svg
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: sync live recruiter profile"
+          git push

@@ -1,0 +1,49 @@
+<svg width="960" height="352" viewBox="0 0 960 352" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Engineering telemetry - live metrics, languages and activity</title>
+  <rect width="960" height="352" rx="14" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="958.5" height="350.5" rx="13.25" stroke="#D0D7DE" stroke-width="1.5"/>
+
+  <text x="24" y="34" fill="#0969DA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1">ENGINEERING TELEMETRY</text>
+  <rect x="814" y="18" width="122" height="24" rx="12" fill="#F6F8FA" stroke="#1A7F37" stroke-width="1"/>
+  <circle cx="830" cy="30" r="4" fill="#1A7F37"><animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
+  <text x="842" y="34" fill="#1A7F37" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">LIVE METRICS</text>
+
+  <g transform="translate(24, 62)">
+    <rect x="0" y="0" width="219" height="88" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <g transform="translate(193,26)" stroke="#0969DA" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-6" width="10" height="10" rx="2"/><rect x="-3" y="-2" width="10" height="10" rx="2"/></g>
+    <text x="16" y="52" fill="#0969DA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="30" font-weight="800">14</text>
+    <text x="16" y="74" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.8">PUBLIC REPOS</text>
+  </g>  <g transform="translate(255, 62)">
+    <rect x="0" y="0" width="219" height="88" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <g transform="translate(193,26)"><polygon points="0.00,-7.00 1.76,-2.43 6.66,-2.16 2.85,0.93 4.11,5.66 0.00,3.00 -4.11,5.66 -2.85,0.93 -6.66,-2.16 -1.76,-2.43" fill="#9A6700"/></g>
+    <text x="16" y="52" fill="#9A6700" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="30" font-weight="800">2</text>
+    <text x="16" y="74" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.8">TOTAL STARS</text>
+  </g>  <g transform="translate(486, 62)">
+    <rect x="0" y="0" width="219" height="88" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <g transform="translate(193,26)" stroke="#1A7F37" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-3.5" r="2.7"/><path d="M -5 7 C -5 2.5 5 2.5 5 7"/></g>
+    <text x="16" y="52" fill="#1A7F37" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="30" font-weight="800">2</text>
+    <text x="16" y="74" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.8">FOLLOWERS</text>
+  </g>  <g transform="translate(717, 62)">
+    <rect x="0" y="0" width="219" height="88" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <g transform="translate(193,26)" stroke="#8250DF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="-8,0 -3,0 -1,-5 2,5 4,0 8,0"/></g>
+    <text x="16" y="52" fill="#8250DF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="30" font-weight="800">9</text>
+    <text x="16" y="74" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.8">EVENTS - 7D</text>
+  </g>
+
+  <g transform="translate(24, 166)">
+    <rect x="0" y="0" width="560" height="160" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="16" y="26" fill="#1A7F37" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">LANGUAGE DISTRIBUTION</text>
+    <text x="544" y="26" fill="#818B98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">primary language - public repos</text>
+    <rect x="16" y="44" width="528" height="14" rx="3" fill="#EAEEF2"/><rect x="16" y="44" width="215" height="14" rx="3" fill="#3572A5"/><rect x="234" y="44" width="172" height="14" rx="3" fill="#F1E05A"/><rect x="409" y="44" width="43" height="14" rx="3" fill="#00ADD8"/><rect x="455" y="44" width="43" height="14" rx="3" fill="#E34C26"/><rect x="501" y="44" width="43" height="14" rx="3" fill="#3178C6"/><circle cx="21" cy="84" r="5" fill="#3572A5" stroke="#D0D7DE" stroke-width="1"/><text x="32" y="88" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="500">Python <tspan fill="#59636E">(41.7%)</tspan></text><circle cx="301" cy="84" r="5" fill="#F1E05A" stroke="#D0D7DE" stroke-width="1"/><text x="312" y="88" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="500">JavaScript <tspan fill="#59636E">(33.3%)</tspan></text><circle cx="21" cy="108" r="5" fill="#00ADD8" stroke="#D0D7DE" stroke-width="1"/><text x="32" y="112" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="500">Go <tspan fill="#59636E">(8.3%)</tspan></text><circle cx="301" cy="108" r="5" fill="#E34C26" stroke="#D0D7DE" stroke-width="1"/><text x="312" y="112" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="500">HTML <tspan fill="#59636E">(8.3%)</tspan></text><circle cx="21" cy="132" r="5" fill="#3178C6" stroke="#D0D7DE" stroke-width="1"/><text x="32" y="136" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="500">TypeScript <tspan fill="#59636E">(8.3%)</tspan></text>
+  </g>
+
+  <g transform="translate(596, 166)">
+    <rect x="0" y="0" width="340" height="160" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="16" y="26" fill="#8250DF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">7-DAY ACTIVITY</text>
+    <text x="324" y="26" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">3/7 active</text>
+    <rect x="16" y="126" width="26" height="6" rx="4" fill="#EAEEF2"/><text x="29" y="148" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">Tue</text><rect x="63" y="94" width="26" height="38" rx="4" fill="#1A7F37"/><text x="76" y="89" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">3</text><text x="76" y="148" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">Wed</text><rect x="110" y="126" width="26" height="6" rx="4" fill="#EAEEF2"/><text x="123" y="148" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">Thu</text><rect x="157" y="126" width="26" height="6" rx="4" fill="#EAEEF2"/><text x="170" y="148" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">Fri</text><rect x="204" y="126" width="26" height="6" rx="4" fill="#EAEEF2"/><text x="217" y="148" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">Sat</text><rect x="251" y="68" width="26" height="64" rx="4" fill="#1A7F37"/><text x="264" y="63" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">5</text><text x="264" y="148" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">Sun</text><rect x="298" y="120" width="26" height="12" rx="4" fill="#1A7F37"/><text x="311" y="115" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">1</text><text x="311" y="148" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">Mon</text>
+  </g>
+
+  <text x="24" y="344" fill="#818B98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">github.com/Johnmesfn</text>
+  <text x="936" y="344" fill="#818B98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">Updated Dec 07, 2026</text>
+</svg>

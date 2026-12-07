@@ -1,0 +1,63 @@
+<svg width="960" height="312" viewBox="0 0 960 312" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Recent repositories and live commit feed</title>
+  <rect width="960" height="312" rx="14" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="958.5" height="310.5" rx="13.25" stroke="#D0D7DE" stroke-width="1.5"/>
+
+  <text x="28" y="36" fill="#BC4C00" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="0.8">RECENTLY PUSHED REPOSITORIES</text>
+    <g transform="translate(28, 58)">
+    <rect x="0" y="0" width="415" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <circle cx="16" cy="17" r="4.5" fill="#00ADD8"/>
+    <text x="28" y="21" fill="#0969DA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">geez-utils</text>
+    <text x="402" y="21" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Dec 07, 2026</text>
+    <text x="16" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Active repository</text>
+  </g>  <g transform="translate(28, 116)">
+    <rect x="0" y="0" width="415" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <circle cx="16" cy="17" r="4.5" fill="#3178C6"/>
+    <text x="28" y="21" fill="#0969DA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">tiny-time-ago</text>
+    <g transform="translate(296,17)"><polygon points="0.00,-7.00 1.76,-2.43 6.66,-2.16 2.85,0.93 4.11,5.66 0.00,3.00 -4.11,5.66 -2.85,0.93 -6.66,-2.16 -1.76,-2.43" fill="#9A6700"/></g><text x="306" y="21" fill="#9A6700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">2</text><text x="402" y="21" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Nov 23, 2026</text>
+    <text x="16" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Active repository</text>
+  </g>  <g transform="translate(28, 174)">
+    <rect x="0" y="0" width="415" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <circle cx="16" cy="17" r="4.5" fill="#F1E05A"/>
+    <text x="28" y="21" fill="#0969DA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">portfolio</text>
+    <text x="402" y="21" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Nov 10, 2026</text>
+    <text x="16" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Active repository</text>
+  </g>  <g transform="translate(28, 232)">
+    <rect x="0" y="0" width="415" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <circle cx="16" cy="17" r="4.5" fill="#0969DA"/>
+    <text x="28" y="21" fill="#0969DA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">automation-project</text>
+    <text x="402" y="21" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Mar 04, 2026</text>
+    <text x="16" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Active repository</text>
+  </g>
+
+  <line x1="464" y1="24" x2="464" y2="288" stroke="#EAEEF2" stroke-width="1.5"/>
+
+  <text x="486" y="36" fill="#0969DA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="0.8">LIVE COMMIT &amp; PUSH TIMELINE</text>
+  <line x1="494" y1="74" x2="494" y2="248" stroke="#D0D7DE" stroke-width="2"/>  <g transform="translate(486, 58)">
+    <circle cx="8" cy="16" r="5" fill="#FFFFFF" stroke="#3FB950" stroke-width="2.5"/>
+    <rect x="24" y="0" width="422" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="38" y="20" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">Johnmesfn</text>
+    <text x="432" y="20" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Dec 07, 2026</text>
+    <text x="38" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Pushed to dev</text>
+  </g>  <g transform="translate(486, 116)">
+    <circle cx="8" cy="16" r="5" fill="#FFFFFF" stroke="#3FB950" stroke-width="2.5"/>
+    <rect x="24" y="0" width="422" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="38" y="20" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">Johnmesfn</text>
+    <text x="432" y="20" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Dec 06, 2026</text>
+    <text x="38" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Pushed to dev</text>
+  </g>  <g transform="translate(486, 174)">
+    <circle cx="8" cy="16" r="5" fill="#FFFFFF" stroke="#58A6FF" stroke-width="2.5"/>
+    <rect x="24" y="0" width="422" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="38" y="20" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">Johnmesfn</text>
+    <text x="432" y="20" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Dec 06, 2026</text>
+    <text x="38" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Created branch dev</text>
+  </g>  <g transform="translate(486, 232)">
+    <circle cx="8" cy="16" r="5" fill="#FFFFFF" stroke="#3FB950" stroke-width="2.5"/>
+    <rect x="24" y="0" width="422" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="38" y="20" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">Johnmesfn</text>
+    <text x="432" y="20" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Dec 02, 2026</text>
+    <text x="38" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Pushed to main</text>
+  </g>
+
+  <text x="932" y="298" fill="#818B98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">github.com/Johnmesfn - Dec 07, 2026</text>
+</svg>

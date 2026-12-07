@@ -1,0 +1,76 @@
+name: Sync Engineering Portfolio
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  push:
+    branches: [main, dev]
+    paths:
+      - "scripts/**"
+      - "README.md"
+      - ".github/workflows/profile-dashboard.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: profile-dashboard-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync-dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout profile repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Generate portfolio cards & sync README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync_recruiter_readme.py
+
+      - name: Commit & push (no-op safe, race-proof)
+        run: |
+          set -euo pipefail
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- README.md
+          if [ -d assets ]; then git add -- assets; fi
+
+          if git diff --cached --quiet; then
+            echo "Portfolio already up to date — nothing to commit."
+            echo "### Portfolio already up to date" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git commit -m "chore(portfolio): sync telemetry cards [skip ci]"
+
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "### Portfolio synced (push attempt ${attempt})" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            [ "$attempt" -lt 3 ] || break
+            echo "Push rejected — rebasing onto origin/${GITHUB_REF_NAME} (attempt ${attempt}/3)"
+            git fetch origin "${GITHUB_REF_NAME}"
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              git rebase --abort
+              echo "::error::Rebase conflict on ${GITHUB_REF_NAME}; aborting cleanly."
+              exit 1
+            fi
+            sleep $((attempt * 5))
+          done
+
+          echo "::error::Could not push after 3 attempts."
+          exit 1

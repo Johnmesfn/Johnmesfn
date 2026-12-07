@@ -1,0 +1,58 @@
+<svg width="960" height="230" viewBox="0 0 960 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Yohannes Mesfin - Engineering Portfolio</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="960" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#F6F8FA"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0969DA"/>
+      <stop offset="50%" stop-color="#1A7F37"/>
+      <stop offset="100%" stop-color="#8250DF"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="85%" cy="15%" r="50%">
+      <stop offset="0%" stop-color="#0969DA" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#D0D7DE" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="230" rx="14" fill="url(#bgGrad)"/>
+  <rect width="960" height="230" rx="14" fill="url(#dots)"/>
+  <rect width="960" height="230" rx="14" fill="url(#topGlow)"/>
+  <rect x="0.75" y="0.75" width="958.5" height="228.5" rx="13.25" stroke="#D0D7DE" stroke-width="1.5"/>
+  <rect x="0" y="0" width="960" height="3" rx="1.5" fill="url(#borderGrad)"/>
+
+  <circle cx="28" cy="26" r="5" fill="#FF5F56"/>
+  <circle cx="46" cy="26" r="5" fill="#FFBD2E"/>
+  <circle cx="64" cy="26" r="5" fill="#27C93F"/>
+  <text x="86" y="30" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">johnmesfn@ubuntu-lts:~/workspace - Ethiopia, Addis Ababa</text>
+
+  <rect x="740" y="15" width="192" height="24" rx="12" fill="#F6F8FA" stroke="#1A7F37" stroke-width="1"/>
+  <circle cx="756" cy="27" r="4" fill="#1A7F37"><animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
+  <text x="768" y="31" fill="#1A7F37" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">AVAILABLE FOR REMOTE</text>
+
+  <text x="36" y="88" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="36" font-weight="800">Yohannes Mesfin</text>
+  <text x="36" y="120" fill="#0969DA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="600">Software Engineer - QA Automation - Technical Support &amp; Operations</text>
+  <text x="36" y="150" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">BSc Computer Science - Addis Ababa, Ethiopia (UTC+3 / EMEA) - FinTech, ERP &amp; Cloud Systems</text>
+
+  <g transform="translate(36, 174)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">
+    <rect x="0" y="0" width="70" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="35" y="17" fill="#0969DA" text-anchor="middle">Python</text>
+    <rect x="80" y="0" width="48" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="104" y="17" fill="#1A7F37" text-anchor="middle">Go</text>
+    <rect x="138" y="0" width="56" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="166" y="17" fill="#9A6700" text-anchor="middle">SQL</text>
+    <rect x="204" y="0" width="72" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="240" y="17" fill="#0969DA" text-anchor="middle">Docker</text>
+    <rect x="286" y="0" width="134" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="353" y="17" fill="#8250DF" text-anchor="middle">Robot Framework</text>
+    <rect x="430" y="0" width="104" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="482" y="17" fill="#CF222E" text-anchor="middle">React / Node</text>
+    <rect x="544" y="0" width="96" height="26" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <text x="592" y="17" fill="#BC4C00" text-anchor="middle">Linux / CI</text>
+  </g>
+</svg>
