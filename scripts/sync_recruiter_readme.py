@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-# Engineering Portfolio Dashboard - generates dual-theme (dark/light) SVG cards + README sections.
-# Stdlib only, deterministic output, self-healing markers, dark + light for every card.
+# Engineering Portfolio Dashboard - dual-theme SVG cards + self-healing README sections, stdlib only.
 
 import hashlib
 import html
@@ -130,7 +129,7 @@ def shields_escape(text):
     return urllib.parse.quote(text.replace("-", "--").replace("_", "__"), safe="")
 
 
-# Simple geometric icons: star, folder, people, activity pulse, target, code brackets.
+# Simple stroke icons: star, repo, people, pulse, target, code.
 def _icon(kind, x, y, color):
     if kind == "star":
         return f'<g transform="translate({x},{y})"><polygon points="{STAR_POINTS}" fill="{color}"/></g>'
@@ -138,7 +137,7 @@ def _icon(kind, x, y, color):
         "repo": '<rect x="-7" y="-6" width="10" height="10" rx="2"/><rect x="-3" y="-2" width="10" height="10" rx="2"/>',
         "people": '<circle cx="0" cy="-3.5" r="2.7"/><path d="M -5 7 C -5 2.5 5 2.5 5 7"/>',
         "pulse": '<polyline points="-8,0 -3,0 -1,-5 2,5 4,0 8,0"/>',
-        "target": '<circle cx="0" cy="0" r="6" /><circle cx="0" cy="0" r="3" /><circle cx="0" cy="0" r="1" />',
+        "target": '<circle cx="0" cy="0" r="6"/><circle cx="0" cy="0" r="3"/><circle cx="0" cy="0" r="1"/>',
         "code": '<polyline points="-6,-4 -10,0 -6,4"/><polyline points="6,-4 10,0 6,4"/>',
     }
     return (
@@ -220,6 +219,80 @@ def build_header_svg(t, user):
     <rect x="544" y="0" width="96" height="26" rx="6" fill="{t['tile']}" stroke="{t['border']}"/>
     <text x="592" y="17" fill="{t['orange']}" text-anchor="middle">Linux / CI</text>
   </g>
+</svg>
+"""
+
+
+def build_skills_svg(t):
+    # Left: impact areas with icons. Right: stack pills grouped by category.
+    def impact_item(y, color, title, desc):
+        return f"""    <g transform="translate(20, {y})">
+      {_icon("target", 10, 10, color)}
+      <text x="32" y="6" fill="{t['text']}" font-family="{SANS}" font-size="13" font-weight="700">{esc(title)}</text>
+      <text x="32" y="24" fill="{t['muted']}" font-family="{SANS}" font-size="11.5">{esc(desc)}</text>
+    </g>"""
+
+    def pill(x, y, w, color, label):
+        return (
+            f'<rect x="{x}" y="{y}" width="{w}" height="24" rx="6" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+            f'<text x="{x + w/2}" y="{y + 16}" fill="{color}" font-family="{SANS}" font-size="11" text-anchor="middle">{esc(label)}</text>'
+        )
+
+    impact = "\n".join([
+        impact_item(50, t["green"], "Technical & Revenue Operations",
+                    "Build customer revenue & usage dashboards, track KPIs, bridge tech and business."),
+        impact_item(110, t["purple"], "QA Automation & FinTech",
+                    "USSD & mobile test suites in Python & Robot Framework on Jenkins CI/CD, JMeter load tests."),
+        impact_item(170, t["blue"], "ERP & Billing Validation",
+                    "Validated Frappe ERP E-Invoicing, billing accuracy, and regression cycles before releases."),
+    ])
+
+    langs = [
+        pill(16, 56, 72, t["blue"], "Python"),
+        pill(96, 56, 52, t["green"], "Go"),
+        pill(156, 56, 82, t["yellow"], "JavaScript"),
+        pill(246, 56, 56, t["purple"], "SQL"),
+    ]
+    testing = [
+        pill(16, 120, 128, t["green"], "Robot Framework"),
+        pill(152, 120, 72, t["blue"], "Pytest"),
+        pill(232, 120, 130, t["red"], "Apache JMeter"),
+    ]
+    infra = [
+        pill(16, 184, 76, t["blue"], "Docker"),
+        pill(100, 184, 76, t["orange"], "Jenkins"),
+        pill(184, 184, 68, t["yellow"], "Linux"),
+        pill(260, 184, 120, t["green"], "React & Node.js"),
+    ]
+
+    return f"""<svg width="960" height="320" viewBox="0 0 960 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Engineering Skills & Impact</title>
+  <rect width="960" height="320" rx="14" fill="{t['bg']}"/>
+  <rect x="0.75" y="0.75" width="958.5" height="318.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+
+  <g transform="translate(24, 24)">
+    <rect x="0" y="0" width="450" height="272" rx="10" fill="{t['tile']}" stroke="{t['border']}"/>
+    {_icon("target", 16, 26, t['green'])}
+    <text x="34" y="30" fill="{t['green']}" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.8">ENGINEERING &amp; OPERATIONS IMPACT</text>
+{impact}
+  </g>
+
+  <g transform="translate(486, 24)">
+    <rect x="0" y="0" width="450" height="272" rx="10" fill="{t['tile']}" stroke="{t['border']}"/>
+    {_icon("code", 16, 26, t['blue'])}
+    <text x="34" y="30" fill="{t['blue']}" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.8">CORE ENGINEERING STACK</text>
+
+    <text x="16" y="50" fill="{t['muted']}" font-family="{MONO}" font-size="10" letter-spacing="0.5">LANGUAGES</text>
+    {''.join(langs)}
+
+    <text x="16" y="114" fill="{t['muted']}" font-family="{MONO}" font-size="10" letter-spacing="0.5">TESTING</text>
+    {''.join(testing)}
+
+    <text x="16" y="178" fill="{t['muted']}" font-family="{MONO}" font-size="10" letter-spacing="0.5">DEVOPS &amp; INFRA</text>
+    {''.join(infra)}
+  </g>
+
+  <text x="936" y="312" fill="{t['faint']}" font-family="{MONO}" font-size="10" text-anchor="end">Updated {STAMP}</text>
 </svg>
 """
 
@@ -320,80 +393,6 @@ def build_dashboard_svg(t, public_repos, total_stars, followers, lang_percentage
 """
 
 
-def build_skills_svg(t):
-    # Left column: impact areas. Right column: tech stack organized by category.
-    def impact_item(y, color, title, desc):
-        return f"""    <g transform="translate(20, {y})">
-      {_icon("target", 10, 10, color)}
-      <text x="32" y="6" fill="{t['text']}" font-family="{SANS}" font-size="13" font-weight="700">{esc(title)}</text>
-      <text x="32" y="24" fill="{t['muted']}" font-family="{SANS}" font-size="11.5">{esc(desc)}</text>
-    </g>"""
-
-    def pill(x, y, w, color, label):
-        return f'<rect x="{x}" y="{y}" width="{w}" height="24" rx="6" fill="{t["bg"]}" stroke="{t["border"]}"/><text x="{x + w/2}" y="{y + 16}" fill="{color}" font-family="{SANS}" font-size="11" text-anchor="middle">{esc(label)}</text>'
-
-    impact = "\n".join([
-        impact_item(50, t["green"],
-                   "Technical & Revenue Operations",
-                   "Build customer revenue & usage dashboards, track KPIs, bridge technical and business workflows."),
-        impact_item(110, t["purple"],
-                    "QA Automation & FinTech",
-                    "Automated USSD & mobile test suites in Python & Robot Framework on Jenkins CI/CD, load testing with Apache JMeter."),
-        impact_item(170, t["blue"],
-                    "ERP & Billing Validation",
-                    "Validated Frappe ERP E-Invoicing, billing accuracy, and regression cycles before production releases."),
-    ])
-
-    langs = [
-        pill(16, 56, 72, t["blue"], "Python"),
-        pill(96, 56, 52, t["green"], "Go"),
-        pill(156, 56, 82, t["yellow"], "JavaScript"),
-        pill(246, 56, 56, t["purple"], "SQL"),
-    ]
-    testing = [
-        pill(16, 120, 128, t["green"], "Robot Framework"),
-        pill(152, 120, 72, t["blue"], "Pytest"),
-        pill(232, 120, 130, t["red"], "Apache JMeter"),
-    ]
-    infra = [
-        pill(16, 184, 76, t["blue"], "Docker"),
-        pill(100, 184, 76, t["orange"], "Jenkins"),
-        pill(184, 184, 68, t["yellow"], "Linux"),
-        pill(260, 184, 120, t["green"], "React & Node.js"),
-    ]
-
-    return f"""<svg width="960" height="320" viewBox="0 0 960 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
-  <title>Engineering Skills & Impact</title>
-  <rect width="960" height="320" rx="14" fill="{t['bg']}"/>
-  <rect x="0.75" y="0.75" width="958.5" height="318.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
-
-  <g transform="translate(24, 24)">
-    <rect x="0" y="0" width="450" height="272" rx="10" fill="{t['tile']}" stroke="{t['border']}"/>
-    {_icon("target", 16, 26, t['green'])}
-    <text x="34" y="30" fill="{t['green']}" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.8">ENGINEERING & OPERATIONS IMPACT</text>
-    {impact}
-  </g>
-
-  <g transform="translate(486, 24)">
-    <rect x="0" y="0" width="450" height="272" rx="10" fill="{t['tile']}" stroke="{t['border']}"/>
-    {_icon("code", 16, 26, t['blue'])}
-    <text x="34" y="30" fill="{t['blue']}" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.8">CORE ENGINEERING STACK</text>
-
-    <text x="16" y="50" fill="{t['muted']}" font-family="{MONO}" font-size="10" letter-spacing="0.5">LANGUAGES</text>
-    {''.join(langs)}
-
-    <text x="16" y="114" fill="{t['muted']}" font-family="{MONO}" font-size="10" letter-spacing="0.5">TESTING</text>
-    {''.join(testing)}
-
-    <text x="16" y="178" fill="{t['muted']}" font-family="{MONO}" font-size="10" letter-spacing="0.5">DEVOPS & INFRA</text>
-    {''.join(infra)}
-  </g>
-
-  <text x="936" y="312" fill="{t['faint']}" font-family="{MONO}" font-size="10" text-anchor="end">Updated {STAMP}</text>
-</svg>
-"""
-
-
 def build_activity_svg(t, recent_repos, activity_items):
     repo_cards = []
     for idx, r in enumerate(recent_repos[:4]):
@@ -404,15 +403,18 @@ def build_activity_svg(t, recent_repos, activity_items):
         color = LANG_COLORS.get(lang, t["blue"])
         updated = format_date(r.get("pushed_at"))
         stars = r.get("stargazers_count", 0)
-        right = (
-            f'<tspan fill="{t["yellow"]}">* {stars}</tspan><tspan fill="{t["muted"]}"> - {updated}</tspan>'
-            if stars else f'<tspan fill="{t["muted"]}">{updated}</tspan>'
-        )
+        right = f'<text x="402" y="21" fill="{t["muted"]}" font-family="{MONO}" font-size="10.5" text-anchor="end">{updated}</text>'
+        if stars:
+            right = (
+                _icon("star", 296, 17, t["yellow"])
+                + f'<text x="306" y="21" fill="{t["yellow"]}" font-family="{MONO}" font-size="10.5">{stars}</text>'
+                + right
+            )
         repo_cards.append(f"""  <g transform="translate(28, {y})">
     <rect x="0" y="0" width="415" height="48" rx="8" fill="{t['tile']}" stroke="{t['border']}"/>
     <circle cx="16" cy="17" r="4.5" fill="{color}"/>
     <text x="28" y="21" fill="{t['blue']}" font-family="{SANS}" font-size="13" font-weight="700">{name}</text>
-    <text x="402" y="21" font-family="{MONO}" font-size="10.5" text-anchor="end">{right}</text>
+    {right}
     <text x="16" y="38" fill="{t['muted']}" font-family="{SANS}" font-size="11.5">{desc}</text>
   </g>""")
     if not repo_cards:
@@ -458,7 +460,7 @@ def build_activity_svg(t, recent_repos, activity_items):
 """
 
 
-# Normalize footer stamps to detect real content changes, ignoring the timestamp itself.
+# Normalize only the footer stamps so timestamps alone never count as a change.
 _FOOTER_RES = (
     re.compile(r'(text-anchor="end">Updated )[^<]*'),
     re.compile(rf'(text-anchor="end">github\.com/{USERNAME} - )[^<]*'),
@@ -474,14 +476,13 @@ def _normalize(svg):
 def sync_card_pair(name, marker, alt, build, readme, stamp, *args):
     os.makedirs("assets", exist_ok=True)
     paths = {th: f"assets/{name}-{th}.svg" for th in ("dark", "light")}
-    olds, contents = {}, {}
+    contents = {}
     changed = False
     for th, path in paths.items():
         old = None
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 old = f.read()
-        olds[th] = old
         skeleton = build(THEMES[th], *args)
         if old is None or _normalize(old) != _normalize(skeleton):
             changed = True
@@ -595,7 +596,13 @@ def main():
     user = fetch_json(f"{API}/users/{USERNAME}")
     repos = fetch_all_repos()
     events = fetch_recent_events(window_start)
-    events = [e for e in events if (e.get("repo") or {}).get("name") != PROFILE_REPO]
+
+    # Keep your own profile-repo pushes; drop only bot sync events.
+    events = [
+        e for e in events
+        if (e.get("repo") or {}).get("name") != PROFILE_REPO
+        or (e.get("actor") or {}).get("login") == USERNAME
+    ]
 
     own_repos = [r for r in repos if not r.get("fork")]
     project_repos = [r for r in own_repos if r["name"].lower() != USERNAME.lower()]
@@ -625,7 +632,8 @@ def main():
     events_7d = sum(daily.values())
     active_days = sum(1 for c in daily.values() if c > 0)
 
-    activity_items = []
+    # Build timeline from distinct events; GitHub no longer sends commit messages.
+    activity_items, seen = [], set()
     for ev in events:
         etype = ev.get("type")
         payload = ev.get("payload") or {}
@@ -633,23 +641,30 @@ def main():
         date_str = format_date(ev.get("created_at"))
         item = None
         if etype == "PushEvent":
-            commits = payload.get("commits") or []
-            lines = (commits[-1].get("message") or "").splitlines() if commits else []
+            branch = (payload.get("ref") or "").rsplit("/", 1)[-1]
             item = {"repo": repo_short, "date": date_str,
-                    "message": lines[0] if lines else "Pushed branch updates", "color": "#3FB950"}
+                    "message": f"Pushed to {branch}" if branch else "Pushed branch updates",
+                    "color": "#3FB950"}
         elif etype == "CreateEvent" and payload.get("ref_type") == "repository":
             item = {"repo": repo_short, "date": date_str,
                     "message": "Created new repository", "color": "#58A6FF"}
+        elif etype == "CreateEvent" and payload.get("ref_type") == "branch":
+            item = {"repo": repo_short, "date": date_str,
+                    "message": f"Created branch {payload.get('ref', '')}".strip(),
+                    "color": "#58A6FF"}
         elif etype == "PullRequestEvent":
             action = str(payload.get("action", "updated")).capitalize()
             item = {"repo": repo_short, "date": date_str,
                     "message": f"{action} pull request", "color": "#A371F7"}
         if item:
-            activity_items.append(item)
+            key = (item["repo"], item["message"], item["date"])
+            if key not in seen:
+                seen.add(key)
+                activity_items.append(item)
         if len(activity_items) >= 4:
             break
 
-    # Use account creation date as stable fallback to avoid daily churn on quiet weeks.
+    # Stable fallback date so quiet weeks do not create daily commits.
     if not activity_items:
         activity_items.append(
             {"repo": USERNAME, "date": format_date(user.get("created_at")),
