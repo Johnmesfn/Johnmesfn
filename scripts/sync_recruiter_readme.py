@@ -8,7 +8,6 @@ import os
 import re
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -52,11 +51,6 @@ LANG_COLORS = {
     "Python": "#3572A5", "Go": "#00ADD8", "JavaScript": "#F1E05A",
     "TypeScript": "#3178C6", "SQL": "#E38C00", "HTML": "#E34C26",
     "CSS": "#563D7C", "Shell": "#89E051",
-}
-LANG_LOGOS = {
-    "Python": "python", "Go": "go", "JavaScript": "javascript",
-    "TypeScript": "typescript", "HTML": "html5", "CSS": "css",
-    "Shell": "gnubash", "SQL": "postgresql",
 }
 FALLBACK_PALETTE = ["#58A6FF", "#3FB950", "#D29922", "#BC8CFF", "#FF7B72"]
 
@@ -121,12 +115,18 @@ def truncate(text, max_len):
     return text if len(text) <= max_len else text[: max_len - 1].rstrip() + "..."
 
 
+# Split short text into two lines for SVG tiles.
+def wrap2(text, width):
+    text = truncate(text, width * 2)
+    if len(text) <= width:
+        return text, ""
+    cut = text.rfind(" ", 0, width + 1)
+    cut = cut if cut > 0 else width
+    return text[:cut], truncate(text[cut:].lstrip(), width)
+
+
 def esc(text):
     return html.escape(str(text), quote=True)
-
-
-def shields_escape(text):
-    return urllib.parse.quote(text.replace("-", "--").replace("_", "__"), safe="")
 
 
 # Simple stroke icons: star, repo, people, pulse, target, code.
@@ -295,6 +295,127 @@ def build_skills_svg(t):
   <text x="936" y="312" fill="{t['faint']}" font-family="{MONO}" font-size="10" text-anchor="end">Updated {STAMP}</text>
 </svg>
 """
+
+
+def featured_cards(project_repos):
+    tagged, others = [], []
+    for r in project_repos:
+        topics = {t.lower() for t in r.get("topics", [])}
+        (tagged if "featured" in topics else others).append(r)
+
+    def rank(r):
+        return (r.get("stargazers_count", 0), r.get("pushed_at") or "", r["name"])
+
+    return (sorted(tagged, key=rank, reverse=True) + sorted(others, key=rank, reverse=True))[:4]
+
+
+def build_featured_svg(t, cards):
+    def badge(x, label, color):
+        w = len(label) * 6 + 18
+        return (
+            f'<rect x="{x}" y="12" width="{w}" height="20" rx="10" fill="{t["bg"]}" stroke="{color}"/>'
+            f'<text x="{x + w/2}" y="26" fill="{color}" font-family="{MONO}" font-size="9.5" font-weight="700" text-anchor="middle">{label}</text>'
+        )
+
+    tiles = []
+    if not cards:
+        tiles.append(f"""  <g transform="translate(28, 58)">
+    <rect x="0" y="0" width="904" height="110" rx="10" fill="{t['tile']}" stroke="{t['border']}"/>
+    <text x="452" y="50" fill="{t['muted']}" font-family="{SANS}" font-size="13" font-weight="600" text-anchor="middle">No public repositories yet</text>
+    <text x="452" y="68" fill="{t['faint']}" font-family="{SANS}" font-size="11.5" text-anchor="middle">Push a public repository and add the featured topic to pin it here</text>
+  </g>""")
+
+    for idx, r in enumerate(cards):
+        x = 28 + (idx % 2) * 460
+        y = 58 + (idx // 2) * 124
+        lang = r.get("language") or "Code"
+        color = LANG_COLORS.get(lang, t["blue"])
+        name = esc(truncate(r["name"], 22))
+        d1, d2 = wrap2(r.get("description") or "No description yet - see the repository for details.", 64)
+        stars = r.get("stargazers_count", 0)
+        updated = format_date(r.get("pushed_at"))
+        topics = r.get("topics", [])
+        pinned = "featured" in {tp.lower() for tp in topics}
+        live = (r.get("homepage") or "").strip().startswith(("https://", "http://"))
+
+        badges = badge(370, "PINNED", t["yellow"]) if pinned else ""
+        if live:
+            badges += badge(312, "LIVE", t["green"])
+
+        pills, px = [], 18
+        labels = [(lang, color)] + [
+            (truncate(tp, 12), t["muted"])
+            for tp in topics if tp.lower() not in ("featured", lang.lower())
+        ][:3]
+        for label, pc in labels:
+            w = round(len(label) * 5.7) + 14
+            if px + w > 288:
+                break
+            pills.append(
+                f'<rect x="{px}" y="78" width="{w}" height="20" rx="6" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+                f'<text x="{px + w/2}" y="92" fill="{pc}" font-family="{MONO}" font-size="9.5" text-anchor="middle">{esc(label)}</text>'
+            )
+            px += w + 6
+
+        star = ""
+        if stars:
+            star = (
+                _icon("star", 300, 88, t["yellow"])
+                + f'<text x="310" y="92" fill="{t["yellow"]}" font-family="{MONO}" font-size="10.5">{stars}</text>'
+            )
+        desc2 = (
+            f'<text x="18" y="66" fill="{t["muted"]}" font-family="{SANS}" font-size="11.5">{esc(d2)}</text>'
+            if d2 else ""
+        )
+        tiles.append(f"""  <g transform="translate({x}, {y})">
+    <rect x="0" y="0" width="444" height="110" rx="10" fill="{t['tile']}" stroke="{t['border']}"/>
+    <circle cx="18" cy="22" r="5" fill="{color}"/>
+    <text x="32" y="27" fill="{t['blue']}" font-family="{SANS}" font-size="14" font-weight="700">{name}</text>
+    {badges}
+    <text x="18" y="50" fill="{t['muted']}" font-family="{SANS}" font-size="11.5">{esc(d1)}</text>
+    {desc2}
+    {''.join(pills)}
+    {star}
+    <text x="428" y="92" fill="{t['faint']}" font-family="{MONO}" font-size="10" text-anchor="end">{updated}</text>
+  </g>""")
+
+    # Empty grid slots invite pinning more projects.
+    if cards:
+        for idx in range(len(cards), 4):
+            x = 28 + (idx % 2) * 460
+            y = 58 + (idx // 2) * 124
+            tiles.append(f"""  <g transform="translate({x}, {y})">
+    <rect x="0.75" y="0.75" width="442.5" height="108.5" rx="10" fill="none" stroke="{t['border']}" stroke-dasharray="5 4"/>
+    <text x="222" y="50" fill="{t['muted']}" font-family="{SANS}" font-size="12" font-weight="600" text-anchor="middle">Pin another project here</text>
+    <text x="222" y="68" fill="{t['faint']}" font-family="{SANS}" font-size="11" text-anchor="middle">Add the featured topic to any public repository</text>
+  </g>""")
+
+    n = len(cards)
+    count = f"{n} PROJECT{'S' if n != 1 else ''}"
+    return f"""<svg width="960" height="324" viewBox="0 0 960 324" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Featured engineering projects</title>
+  <rect width="960" height="324" rx="14" fill="{t['bg']}"/>
+  <rect x="0.75" y="0.75" width="958.5" height="322.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+
+  <text x="28" y="36" fill="{t['yellow']}" font-family="{MONO}" font-size="12" font-weight="700" letter-spacing="0.8">FEATURED ENGINEERING PROJECTS</text>
+  <rect x="812" y="18" width="124" height="24" rx="12" fill="{t['tile']}" stroke="{t['yellow']}" stroke-width="1"/>
+  {_icon("star", 830, 30, t['yellow'])}
+  <text x="844" y="34" fill="{t['yellow']}" font-family="{MONO}" font-size="10.5" font-weight="600">{count}</text>
+
+{''.join(tiles)}
+
+  <text x="932" y="312" fill="{t['faint']}" font-family="{MONO}" font-size="10" text-anchor="end">github.com/{USERNAME} - {STAMP}</text>
+</svg>
+"""
+
+
+# SVGs served as images cannot embed links, so repo links live in a small row under the card.
+def build_featured_links(cards):
+    if not cards:
+        return ""
+    links = [f'<a href="{esc(r["html_url"])}"><b>{esc(r["name"])}</b></a>' for r in cards]
+    links.append(f'<a href="https://github.com/{USERNAME}?tab=repositories">All repositories</a>')
+    return '<p align="center"><sub>' + " &nbsp;·&nbsp; ".join(links) + "</sub></p>"
 
 
 def build_dashboard_svg(t, public_repos, total_stars, followers, lang_percentages, spark_days):
@@ -473,7 +594,7 @@ def _normalize(svg):
     return svg
 
 
-def sync_card_pair(name, marker, alt, build, readme, stamp, *args):
+def sync_card_pair(name, marker, alt, build, readme, stamp, *args, extra=""):
     os.makedirs("assets", exist_ok=True)
     paths = {th: f"assets/{name}-{th}.svg" for th in ("dark", "light")}
     contents = {}
@@ -506,7 +627,8 @@ def sync_card_pair(name, marker, alt, build, readme, stamp, *args):
         f'    <img src="./{paths["light"]}?v={version}" alt="{esc(alt)}" width="100%" />\n'
         f"  </picture>\n"
         f"</div>\n"
-        f"<!-- {marker}:END -->"
+        + (f"{extra}\n" if extra else "")
+        + f"<!-- {marker}:END -->"
     )
     start, end = f"<!-- {marker}:START -->", f"<!-- {marker}:END -->"
     if start not in readme or end not in readme:
@@ -514,79 +636,6 @@ def sync_card_pair(name, marker, alt, build, readme, stamp, *args):
         return readme.rstrip() + "\n\n" + block + "\n", status
     pattern = rf"{re.escape(start)}.*?{re.escape(end)}"
     return re.sub(pattern, lambda _m: block, readme, flags=re.DOTALL), status
-
-
-def build_featured_cards_html(project_repos):
-    tagged, others = [], []
-    for r in project_repos:
-        topics = {t.lower() for t in r.get("topics", [])}
-        (tagged if "featured" in topics else others).append(r)
-
-    def rank(r):
-        return (r.get("stargazers_count", 0), r.get("pushed_at") or "", r["name"])
-
-    pinned = {r["name"] for r in tagged}
-    cards = (sorted(tagged, key=rank, reverse=True) + sorted(others, key=rank, reverse=True))[:4]
-
-    if not cards:
-        return (
-            "<!-- FEATURED_PROJECTS:START -->\n"
-            "<p><i>Add the <code>featured</code> topic to any public repository to pin it here automatically.</i></p>\n"
-            "<!-- FEATURED_PROJECTS:END -->"
-        )
-
-    rows = []
-    for i in range(0, len(cards), 2):
-        cells = []
-        for r in cards[i : i + 2]:
-            pin_badge = (
-                ' &nbsp;<img src="https://img.shields.io/badge/PINNED-161B22?style=flat-square&logo=pinboard&logoColor=3FB950" alt="Pinned" />'
-                if r["name"] in pinned else ""
-            )
-            name = esc(r["name"])
-            url = esc(r["html_url"])
-            desc = esc(truncate(
-                r.get("description") or "No description yet - see the repository for details.",
-                135,
-            ))
-            lang = r.get("language") or "Code"
-            logo = LANG_LOGOS.get(lang)
-            logo_q = f"&logo={logo}&logoColor=58A6FF" if logo else ""
-            lang_badge = (
-                f'<img src="https://img.shields.io/badge/{shields_escape(lang)}-161B22'
-                f'?style=flat-square{logo_q}" alt="{esc(lang)}" />'
-            )
-            stars = r.get("stargazers_count", 0)
-            star_badge = (
-                f' <img src="https://img.shields.io/badge/Stars-{stars}-161B22'
-                f'?style=flat-square&logo=github&logoColor=D29922" alt="{stars} stars" />'
-                if stars else ""
-            )
-            topics = [t for t in r.get("topics", []) if t.lower() not in ("featured", lang.lower())][:3]
-            pills = " ".join(f"<code>{esc(t)}</code>" for t in topics)
-            updated = format_date(r.get("pushed_at"))
-            homepage = (r.get("homepage") or "").strip()
-            live = (
-                f' &nbsp;-&nbsp; <a href="{esc(homepage)}"><b>Live Demo</b></a>'
-                if homepage.startswith(("https://", "http://")) else ""
-            )
-            cells.append(
-                f'    <td width="50%" valign="top">\n'
-                f'      <p><b><a href="{url}">{name}</a></b>{pin_badge}</p>\n'
-                f"      <p>{lang_badge}{star_badge} &nbsp; {pills}</p>\n"
-                f"      <p>{desc}</p>\n"
-                f"      <sub>Updated {updated}{live}</sub>\n"
-                f"    </td>"
-            )
-        if len(cells) == 1:
-            cells.append('    <td width="50%" valign="top"></td>')
-        rows.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
-
-    return (
-        "<!-- FEATURED_PROJECTS:START -->\n<table>\n"
-        + "\n".join(rows)
-        + "\n</table>\n<!-- FEATURED_PROJECTS:END -->"
-    )
 
 
 def main():
@@ -675,37 +724,31 @@ def main():
         original = f.read()
     readme = original
     statuses = {}
+    stamp = now.strftime("%b %d, %Y")
 
     readme, statuses["Header"] = sync_card_pair(
         "header", "HEADER", "Yohannes Mesfin - Engineering Portfolio",
-        build_header_svg, readme, now.strftime("%b %d, %Y"), user,
+        build_header_svg, readme, stamp, user,
     )
     readme, statuses["Skills"] = sync_card_pair(
         "skills", "SKILLS", "Engineering Skills & Impact - Tech Stack & Operations",
-        build_skills_svg, readme, now.strftime("%b %d, %Y"),
+        build_skills_svg, readme, stamp,
+    )
+    cards = featured_cards(project_repos)
+    readme, statuses["Featured projects"] = sync_card_pair(
+        "featured", "FEATURED_PROJECTS", "Featured Engineering Projects - Pinned Repositories",
+        build_featured_svg, readme, stamp, cards,
+        extra=build_featured_links(cards),
     )
     readme, statuses["Dashboard"] = sync_card_pair(
         "dashboard", "DASHBOARD", "Engineering Telemetry - Live Metrics, Languages & Activity",
-        build_dashboard_svg, readme, now.strftime("%b %d, %Y"),
+        build_dashboard_svg, readme, stamp,
         public_repos, total_stars, followers, lang_percentages, spark_days,
     )
     readme, statuses["Activity"] = sync_card_pair(
         "activity", "ACTIVITY_CARD", "Recent Repositories & Live Commit Feed",
-        build_activity_svg, readme, now.strftime("%b %d, %Y"),
-        recent_repos, activity_items,
+        build_activity_svg, readme, stamp, recent_repos, activity_items,
     )
-
-    before = readme
-    featured = build_featured_cards_html(project_repos)
-    if "<!-- FEATURED_PROJECTS:START -->" in readme and "<!-- FEATURED_PROJECTS:END -->" in readme:
-        readme = re.sub(
-            r"<!-- FEATURED_PROJECTS:START -->.*?<!-- FEATURED_PROJECTS:END -->",
-            lambda _m: featured, readme, flags=re.DOTALL,
-        )
-    else:
-        print("::warning::FEATURED_PROJECTS markers missing in README.md - appending block")
-        readme = readme.rstrip() + "\n\n" + featured + "\n"
-    statuses["Featured projects"] = "updated" if readme != before else "unchanged"
 
     if readme != original:
         with open("README.md", "w", encoding="utf-8") as f:
