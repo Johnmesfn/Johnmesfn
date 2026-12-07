@@ -1,0 +1,43 @@
+<svg width="960" height="320" viewBox="0 0 960 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Engineering Skills & Impact</title>
+  <rect width="960" height="320" rx="14" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="958.5" height="318.5" rx="13.25" stroke="#D0D7DE" stroke-width="1.5"/>
+
+  <g transform="translate(24, 24)">
+    <rect x="0" y="0" width="450" height="272" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <g transform="translate(16,26)" stroke="#1A7F37" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="6" /><circle cx="0" cy="0" r="3" /><circle cx="0" cy="0" r="1" /></g>
+    <text x="34" y="30" fill="#1A7F37" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">ENGINEERING & OPERATIONS IMPACT</text>
+        <g transform="translate(20, 50)">
+      <g transform="translate(10,10)" stroke="#1A7F37" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="6" /><circle cx="0" cy="0" r="3" /><circle cx="0" cy="0" r="1" /></g>
+      <text x="32" y="6" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">Technical &amp; Revenue Operations</text>
+      <text x="32" y="24" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Build customer revenue &amp; usage dashboards, track KPIs, bridge technical and business workflows.</text>
+    </g>
+    <g transform="translate(20, 110)">
+      <g transform="translate(10,10)" stroke="#8250DF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="6" /><circle cx="0" cy="0" r="3" /><circle cx="0" cy="0" r="1" /></g>
+      <text x="32" y="6" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">QA Automation &amp; FinTech</text>
+      <text x="32" y="24" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Automated USSD &amp; mobile test suites in Python &amp; Robot Framework on Jenkins CI/CD, load testing with Apache JMeter.</text>
+    </g>
+    <g transform="translate(20, 170)">
+      <g transform="translate(10,10)" stroke="#0969DA" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="6" /><circle cx="0" cy="0" r="3" /><circle cx="0" cy="0" r="1" /></g>
+      <text x="32" y="6" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">ERP &amp; Billing Validation</text>
+      <text x="32" y="24" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Validated Frappe ERP E-Invoicing, billing accuracy, and regression cycles before production releases.</text>
+    </g>
+  </g>
+
+  <g transform="translate(486, 24)">
+    <rect x="0" y="0" width="450" height="272" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <g transform="translate(16,26)" stroke="#0969DA" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="-6,-4 -10,0 -6,4"/><polyline points="6,-4 10,0 6,4"/></g>
+    <text x="34" y="30" fill="#0969DA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">CORE ENGINEERING STACK</text>
+
+    <text x="16" y="50" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.5">LANGUAGES</text>
+    <rect x="16" y="56" width="72" height="24" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/><text x="52.0" y="72" fill="#0969DA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" text-anchor="middle">Python</text><rect x="96" y="56" width="52" height="24" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/><text x="122.0" y="72" fill="#1A7F37" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" text-anchor="middle">Go</text><rect x="156" y="56" width="82" height="24" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/><text x="197.0" y="72" fill="#9A6700" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" text-anchor="middle">JavaScript</text><rect x="246" y="56" width="56" height="24" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/><text x="274.0" y="72" fill="#8250DF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" text-anchor="middle">SQL</text>
+
+    <text x="16" y="114" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.5">TESTING</text>
+    <rect x="16" y="120" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/><text x="80.0" y="136" fill="#1A7F37" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" text-anchor="middle">Robot Framework</text><rect x="152" y="120" width="72" height="24" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/><text x="188.0" y="136" fill="#0969DA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" text-anchor="middle">Pytest</text><rect x="232" y="120" width="130" height="24" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/><text x="297.0" y="136" fill="#CF222E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" text-anchor="middle">Apache JMeter</text>
+
+    <text x="16" y="178" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.5">DEVOPS & INFRA</text>
+    <rect x="16" y="184" width="76" height="24" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/><text x="54.0" y="200" fill="#0969DA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" text-anchor="middle">Docker</text><rect x="100" y="184" width="76" height="24" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/><text x="138.0" y="200" fill="#BC4C00" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" text-anchor="middle">Jenkins</text><rect x="184" y="184" width="68" height="24" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/><text x="218.0" y="200" fill="#9A6700" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" text-anchor="middle">Linux</text><rect x="260" y="184" width="120" height="24" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/><text x="320.0" y="200" fill="#1A7F37" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" text-anchor="middle">React &amp; Node.js</text>
+  </g>
+
+  <text x="936" y="312" fill="#818B98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">Updated Dec 07, 2026</text>
+</svg>

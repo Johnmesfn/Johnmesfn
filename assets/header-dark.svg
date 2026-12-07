@@ -1,5 +1,5 @@
 <svg width="960" height="230" viewBox="0 0 960 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
-  <title>Yohannes Mesfin — Engineering Portfolio</title>
+  <title>Yohannes Mesfin - Engineering Portfolio</title>
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="960" y2="230" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0D1117"/>
@@ -29,15 +29,15 @@
   <circle cx="28" cy="26" r="5" fill="#FF5F56"/>
   <circle cx="46" cy="26" r="5" fill="#FFBD2E"/>
   <circle cx="64" cy="26" r="5" fill="#27C93F"/>
-  <text x="86" y="30" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">johnmesfn@ubuntu-lts:~/workspace — Ethiopia, Addis Ababa</text>
+  <text x="86" y="30" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">johnmesfn@ubuntu-lts:~/workspace - Ethiopia, Addis Ababa</text>
 
   <rect x="740" y="15" width="192" height="24" rx="12" fill="#161B22" stroke="#3FB950" stroke-width="1"/>
   <circle cx="756" cy="27" r="4" fill="#3FB950"><animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
   <text x="768" y="31" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">AVAILABLE FOR REMOTE</text>
 
   <text x="36" y="88" fill="#F0F6FC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="36" font-weight="800">Yohannes Mesfin</text>
-  <text x="36" y="120" fill="#58A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="600">Software Engineer  •  QA Automation  •  Technical Support &amp; Operations</text>
-  <text x="36" y="150" fill="#8B949E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">BSc Computer Science • Addis Ababa, Ethiopia (UTC+3 / EMEA) • FinTech, ERP &amp; Cloud Systems</text>
+  <text x="36" y="120" fill="#58A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="600">Software Engineer - QA Automation - Technical Support &amp; Operations</text>
+  <text x="36" y="150" fill="#8B949E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">BSc Computer Science - Addis Ababa, Ethiopia (UTC+3 / EMEA) - FinTech, ERP &amp; Cloud Systems</text>
 
   <g transform="translate(36, 174)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">
     <rect x="0" y="0" width="70" height="26" rx="6" fill="#161B22" stroke="#30363D"/>

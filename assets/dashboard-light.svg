@@ -1,5 +1,5 @@
 <svg width="960" height="352" viewBox="0 0 960 352" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
-  <title>Engineering telemetry — live metrics, languages and activity</title>
+  <title>Engineering telemetry - live metrics, languages and activity</title>
   <rect width="960" height="352" rx="14" fill="#FFFFFF"/>
   <rect x="0.75" y="0.75" width="958.5" height="350.5" rx="13.25" stroke="#D0D7DE" stroke-width="1.5"/>
 
@@ -27,13 +27,13 @@
     <rect x="0" y="0" width="219" height="88" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
     <g transform="translate(193,26)" stroke="#8250DF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="-8,0 -3,0 -1,-5 2,5 4,0 8,0"/></g>
     <text x="16" y="52" fill="#8250DF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="30" font-weight="800">0</text>
-    <text x="16" y="74" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.8">EVENTS · 7D</text>
+    <text x="16" y="74" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.8">EVENTS - 7D</text>
   </g>
 
   <g transform="translate(24, 166)">
     <rect x="0" y="0" width="560" height="160" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
     <text x="16" y="26" fill="#1A7F37" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">LANGUAGE DISTRIBUTION</text>
-    <text x="544" y="26" fill="#818B98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">primary language · public repos</text>
+    <text x="544" y="26" fill="#818B98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">primary language - public repos</text>
     <rect x="16" y="44" width="528" height="14" rx="3" fill="#EAEEF2"/><rect x="16" y="44" width="215" height="14" rx="3" fill="#3572A5"/><rect x="234" y="44" width="172" height="14" rx="3" fill="#F1E05A"/><rect x="409" y="44" width="43" height="14" rx="3" fill="#00ADD8"/><rect x="455" y="44" width="43" height="14" rx="3" fill="#E34C26"/><rect x="501" y="44" width="43" height="14" rx="3" fill="#3178C6"/><circle cx="21" cy="84" r="5" fill="#3572A5" stroke="#D0D7DE" stroke-width="1"/><text x="32" y="88" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="500">Python <tspan fill="#59636E">(41.7%)</tspan></text><circle cx="301" cy="84" r="5" fill="#F1E05A" stroke="#D0D7DE" stroke-width="1"/><text x="312" y="88" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="500">JavaScript <tspan fill="#59636E">(33.3%)</tspan></text><circle cx="21" cy="108" r="5" fill="#00ADD8" stroke="#D0D7DE" stroke-width="1"/><text x="32" y="112" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="500">Go <tspan fill="#59636E">(8.3%)</tspan></text><circle cx="301" cy="108" r="5" fill="#E34C26" stroke="#D0D7DE" stroke-width="1"/><text x="312" y="112" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="500">HTML <tspan fill="#59636E">(8.3%)</tspan></text><circle cx="21" cy="132" r="5" fill="#3178C6" stroke="#D0D7DE" stroke-width="1"/><text x="32" y="136" fill="#1F2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="500">TypeScript <tspan fill="#59636E">(8.3%)</tspan></text>
   </g>
 
