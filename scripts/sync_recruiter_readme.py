@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate dual-theme SVG dashboard cards and sync README marker blocks."""
+# Engineering Portfolio Dashboard - generates dual-theme (dark/light) SVG cards + README sections.
+# Stdlib only, deterministic output, self-healing markers, dark + light for every card.
 
 import hashlib
 import html
@@ -26,6 +27,7 @@ if TOKEN:
     HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
 STAMP = "@@SYNCED@@"
+
 MONO = "ui-monospace, SFMono-Regular, Menlo, monospace"
 SANS = "system-ui, -apple-system, Segoe UI, sans-serif"
 STAR_POINTS = "0.00,-7.00 1.76,-2.43 6.66,-2.16 2.85,0.93 4.11,5.66 0.00,3.00 -4.11,5.66 -2.85,0.93 -6.66,-2.16 -1.76,-2.43"
@@ -61,7 +63,6 @@ FALLBACK_PALETTE = ["#58A6FF", "#3FB950", "#D29922", "#BC8CFF", "#FF7B72"]
 
 
 def fetch_json(url, retries=3):
-    # Retry on rate limits and transient server errors.
     for attempt in range(1, retries + 1):
         try:
             req = urllib.request.Request(url, headers=HEADERS)
@@ -118,7 +119,7 @@ def format_date(value):
 
 def truncate(text, max_len):
     text = " ".join((text or "").split())
-    return text if len(text) <= max_len else text[: max_len - 1].rstrip() + "…"
+    return text if len(text) <= max_len else text[: max_len - 1].rstrip() + "..."
 
 
 def esc(text):
@@ -129,6 +130,7 @@ def shields_escape(text):
     return urllib.parse.quote(text.replace("-", "--").replace("_", "__"), safe="")
 
 
+# Simple geometric icons: star, folder, people, activity pulse, target, code brackets.
 def _icon(kind, x, y, color):
     if kind == "star":
         return f'<g transform="translate({x},{y})"><polygon points="{STAR_POINTS}" fill="{color}"/></g>'
@@ -136,6 +138,8 @@ def _icon(kind, x, y, color):
         "repo": '<rect x="-7" y="-6" width="10" height="10" rx="2"/><rect x="-3" y="-2" width="10" height="10" rx="2"/>',
         "people": '<circle cx="0" cy="-3.5" r="2.7"/><path d="M -5 7 C -5 2.5 5 2.5 5 7"/>',
         "pulse": '<polyline points="-8,0 -3,0 -1,-5 2,5 4,0 8,0"/>',
+        "target": '<circle cx="0" cy="0" r="6" /><circle cx="0" cy="0" r="3" /><circle cx="0" cy="0" r="1" />',
+        "code": '<polyline points="-6,-4 -10,0 -6,4"/><polyline points="6,-4 10,0 6,4"/>',
     }
     return (
         f'<g transform="translate({x},{y})" stroke="{color}" stroke-width="1.6" fill="none" '
@@ -154,13 +158,13 @@ def _live_dot(cx, cy, color):
 def build_header_svg(t, user):
     bio = esc(truncate(
         user.get("bio")
-        or "BSc Computer Science • Addis Ababa, Ethiopia (UTC+3 / EMEA) • FinTech, ERP & Cloud Systems",
+        or "BSc Computer Science - Addis Ababa, Ethiopia (UTC+3 / EMEA) - FinTech, ERP & Cloud Systems",
         92,
     ))
     location = esc(truncate(user.get("location") or "Addis Ababa, Ethiopia", 32))
 
     return f"""<svg width="960" height="230" viewBox="0 0 960 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
-  <title>Yohannes Mesfin — Engineering Portfolio</title>
+  <title>Yohannes Mesfin - Engineering Portfolio</title>
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="960" y2="230" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t['g1']}"/>
@@ -190,14 +194,14 @@ def build_header_svg(t, user):
   <circle cx="28" cy="26" r="5" fill="#FF5F56"/>
   <circle cx="46" cy="26" r="5" fill="#FFBD2E"/>
   <circle cx="64" cy="26" r="5" fill="#27C93F"/>
-  <text x="86" y="30" fill="{t['muted']}" font-family="{MONO}" font-size="12">johnmesfn@ubuntu-lts:~/workspace — {location}</text>
+  <text x="86" y="30" fill="{t['muted']}" font-family="{MONO}" font-size="12">johnmesfn@ubuntu-lts:~/workspace - {location}</text>
 
   <rect x="740" y="15" width="192" height="24" rx="12" fill="{t['tile']}" stroke="{t['green']}" stroke-width="1"/>
   {_live_dot(756, 27, t['green'])}
   <text x="768" y="31" fill="{t['green']}" font-family="{MONO}" font-size="11" font-weight="600">AVAILABLE FOR REMOTE</text>
 
   <text x="36" y="88" fill="{t['text']}" font-family="{SANS}" font-size="36" font-weight="800">Yohannes Mesfin</text>
-  <text x="36" y="120" fill="{t['blue']}" font-family="{SANS}" font-size="17" font-weight="600">Software Engineer  •  QA Automation  •  Technical Support &amp; Operations</text>
+  <text x="36" y="120" fill="{t['blue']}" font-family="{SANS}" font-size="17" font-weight="600">Software Engineer - QA Automation - Technical Support &amp; Operations</text>
   <text x="36" y="150" fill="{t['muted']}" font-family="{SANS}" font-size="14">{bio}</text>
 
   <g transform="translate(36, 174)" font-family="{MONO}" font-size="11.5" font-weight="600">
@@ -228,7 +232,7 @@ def build_dashboard_svg(t, public_repos, total_stars, followers, lang_percentage
         (public_repos, "PUBLIC REPOS", "blue", "repo"),
         (total_stars, "TOTAL STARS", "yellow", "star"),
         (followers, "FOLLOWERS", "green", "people"),
-        (events_7d, "EVENTS · 7D", "purple", "pulse"),
+        (events_7d, "EVENTS - 7D", "purple", "pulse"),
     ]
     tile_w, gap = 219, 12
     tile_svg = []
@@ -285,7 +289,7 @@ def build_dashboard_svg(t, public_repos, total_stars, followers, lang_percentage
         )
 
     return f"""<svg width="960" height="352" viewBox="0 0 960 352" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
-  <title>Engineering telemetry — live metrics, languages and activity</title>
+  <title>Engineering telemetry - live metrics, languages and activity</title>
   <rect width="960" height="352" rx="14" fill="{t['bg']}"/>
   <rect x="0.75" y="0.75" width="958.5" height="350.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
 
@@ -299,7 +303,7 @@ def build_dashboard_svg(t, public_repos, total_stars, followers, lang_percentage
   <g transform="translate(24, 166)">
     <rect x="0" y="0" width="560" height="160" rx="10" fill="{t['tile']}" stroke="{t['border']}"/>
     <text x="16" y="26" fill="{t['green']}" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.8">LANGUAGE DISTRIBUTION</text>
-    <text x="544" y="26" fill="{t['faint']}" font-family="{MONO}" font-size="10" text-anchor="end">primary language · public repos</text>
+    <text x="544" y="26" fill="{t['faint']}" font-family="{MONO}" font-size="10" text-anchor="end">primary language - public repos</text>
     {lang_body}
   </g>
 
@@ -316,6 +320,80 @@ def build_dashboard_svg(t, public_repos, total_stars, followers, lang_percentage
 """
 
 
+def build_skills_svg(t):
+    # Left column: impact areas. Right column: tech stack organized by category.
+    def impact_item(y, color, title, desc):
+        return f"""    <g transform="translate(20, {y})">
+      {_icon("target", 10, 10, color)}
+      <text x="32" y="6" fill="{t['text']}" font-family="{SANS}" font-size="13" font-weight="700">{esc(title)}</text>
+      <text x="32" y="24" fill="{t['muted']}" font-family="{SANS}" font-size="11.5">{esc(desc)}</text>
+    </g>"""
+
+    def pill(x, y, w, color, label):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="24" rx="6" fill="{t["bg"]}" stroke="{t["border"]}"/><text x="{x + w/2}" y="{y + 16}" fill="{color}" font-family="{SANS}" font-size="11" text-anchor="middle">{esc(label)}</text>'
+
+    impact = "\n".join([
+        impact_item(50, t["green"],
+                   "Technical & Revenue Operations",
+                   "Build customer revenue & usage dashboards, track KPIs, bridge technical and business workflows."),
+        impact_item(110, t["purple"],
+                    "QA Automation & FinTech",
+                    "Automated USSD & mobile test suites in Python & Robot Framework on Jenkins CI/CD, load testing with Apache JMeter."),
+        impact_item(170, t["blue"],
+                    "ERP & Billing Validation",
+                    "Validated Frappe ERP E-Invoicing, billing accuracy, and regression cycles before production releases."),
+    ])
+
+    langs = [
+        pill(16, 56, 72, t["blue"], "Python"),
+        pill(96, 56, 52, t["green"], "Go"),
+        pill(156, 56, 82, t["yellow"], "JavaScript"),
+        pill(246, 56, 56, t["purple"], "SQL"),
+    ]
+    testing = [
+        pill(16, 120, 128, t["green"], "Robot Framework"),
+        pill(152, 120, 72, t["blue"], "Pytest"),
+        pill(232, 120, 130, t["red"], "Apache JMeter"),
+    ]
+    infra = [
+        pill(16, 184, 76, t["blue"], "Docker"),
+        pill(100, 184, 76, t["orange"], "Jenkins"),
+        pill(184, 184, 68, t["yellow"], "Linux"),
+        pill(260, 184, 120, t["green"], "React & Node.js"),
+    ]
+
+    return f"""<svg width="960" height="320" viewBox="0 0 960 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Engineering Skills & Impact</title>
+  <rect width="960" height="320" rx="14" fill="{t['bg']}"/>
+  <rect x="0.75" y="0.75" width="958.5" height="318.5" rx="13.25" stroke="{t['border']}" stroke-width="1.5"/>
+
+  <g transform="translate(24, 24)">
+    <rect x="0" y="0" width="450" height="272" rx="10" fill="{t['tile']}" stroke="{t['border']}"/>
+    {_icon("target", 16, 26, t['green'])}
+    <text x="34" y="30" fill="{t['green']}" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.8">ENGINEERING & OPERATIONS IMPACT</text>
+    {impact}
+  </g>
+
+  <g transform="translate(486, 24)">
+    <rect x="0" y="0" width="450" height="272" rx="10" fill="{t['tile']}" stroke="{t['border']}"/>
+    {_icon("code", 16, 26, t['blue'])}
+    <text x="34" y="30" fill="{t['blue']}" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.8">CORE ENGINEERING STACK</text>
+
+    <text x="16" y="50" fill="{t['muted']}" font-family="{MONO}" font-size="10" letter-spacing="0.5">LANGUAGES</text>
+    {''.join(langs)}
+
+    <text x="16" y="114" fill="{t['muted']}" font-family="{MONO}" font-size="10" letter-spacing="0.5">TESTING</text>
+    {''.join(testing)}
+
+    <text x="16" y="178" fill="{t['muted']}" font-family="{MONO}" font-size="10" letter-spacing="0.5">DEVOPS & INFRA</text>
+    {''.join(infra)}
+  </g>
+
+  <text x="936" y="312" fill="{t['faint']}" font-family="{MONO}" font-size="10" text-anchor="end">Updated {STAMP}</text>
+</svg>
+"""
+
+
 def build_activity_svg(t, recent_repos, activity_items):
     repo_cards = []
     for idx, r in enumerate(recent_repos[:4]):
@@ -326,17 +404,15 @@ def build_activity_svg(t, recent_repos, activity_items):
         color = LANG_COLORS.get(lang, t["blue"])
         updated = format_date(r.get("pushed_at"))
         stars = r.get("stargazers_count", 0)
-        # Star icon instead of a text glyph.
-        star_svg = (
-            f'<g transform="translate(290, 16) scale(0.75)"><polygon points="{STAR_POINTS}" fill="{t["yellow"]}"/></g>'
-            f'<text x="299" y="21" fill="{t["yellow"]}" font-family="{MONO}" font-size="10.5">{stars}</text>'
-            if stars else ""
+        right = (
+            f'<tspan fill="{t["yellow"]}">* {stars}</tspan><tspan fill="{t["muted"]}"> - {updated}</tspan>'
+            if stars else f'<tspan fill="{t["muted"]}">{updated}</tspan>'
         )
         repo_cards.append(f"""  <g transform="translate(28, {y})">
     <rect x="0" y="0" width="415" height="48" rx="8" fill="{t['tile']}" stroke="{t['border']}"/>
     <circle cx="16" cy="17" r="4.5" fill="{color}"/>
     <text x="28" y="21" fill="{t['blue']}" font-family="{SANS}" font-size="13" font-weight="700">{name}</text>
-    {star_svg}<text x="402" y="21" fill="{t['muted']}" font-family="{MONO}" font-size="10.5" text-anchor="end">{updated}</text>
+    <text x="402" y="21" font-family="{MONO}" font-size="10.5" text-anchor="end">{right}</text>
     <text x="16" y="38" fill="{t['muted']}" font-family="{SANS}" font-size="11.5">{desc}</text>
   </g>""")
     if not repo_cards:
@@ -377,15 +453,15 @@ def build_activity_svg(t, recent_repos, activity_items):
   <text x="486" y="36" fill="{t['blue']}" font-family="{MONO}" font-size="12" font-weight="700" letter-spacing="0.8">LIVE COMMIT &amp; PUSH TIMELINE</text>
   {''.join(timeline)}
 
-  <text x="932" y="298" fill="{t['faint']}" font-family="{MONO}" font-size="10" text-anchor="end">github.com/{USERNAME} • {STAMP}</text>
+  <text x="932" y="298" fill="{t['faint']}" font-family="{MONO}" font-size="10" text-anchor="end">github.com/{USERNAME} - {STAMP}</text>
 </svg>
 """
 
 
-# Only the real footers are normalized, never repo text.
+# Normalize footer stamps to detect real content changes, ignoring the timestamp itself.
 _FOOTER_RES = (
     re.compile(r'(text-anchor="end">Updated )[^<]*'),
-    re.compile(rf'(text-anchor="end">github\.com/{USERNAME} • )[^<]*'),
+    re.compile(rf'(text-anchor="end">github\.com/{USERNAME} - )[^<]*'),
 )
 
 
@@ -398,13 +474,14 @@ def _normalize(svg):
 def sync_card_pair(name, marker, alt, build, readme, stamp, *args):
     os.makedirs("assets", exist_ok=True)
     paths = {th: f"assets/{name}-{th}.svg" for th in ("dark", "light")}
-    contents = {}
+    olds, contents = {}, {}
     changed = False
     for th, path in paths.items():
         old = None
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 old = f.read()
+        olds[th] = old
         skeleton = build(THEMES[th], *args)
         if old is None or _normalize(old) != _normalize(skeleton):
             changed = True
@@ -431,15 +508,14 @@ def sync_card_pair(name, marker, alt, build, readme, stamp, *args):
         f"<!-- {marker}:END -->"
     )
     start, end = f"<!-- {marker}:START -->", f"<!-- {marker}:END -->"
-    # Self-heal: append the block if markers are missing.
     if start not in readme or end not in readme:
-        print(f"::warning::marker {marker} missing in README.md — appending block")
+        print(f"::warning::marker {marker} missing in README.md - appending block")
         return readme.rstrip() + "\n\n" + block + "\n", status
     pattern = rf"{re.escape(start)}.*?{re.escape(end)}"
     return re.sub(pattern, lambda _m: block, readme, flags=re.DOTALL), status
 
 
-def build_featured_html(project_repos):
+def build_featured_cards_html(project_repos):
     tagged, others = [], []
     for r in project_repos:
         topics = {t.lower() for t in r.get("topics", [])}
@@ -454,53 +530,61 @@ def build_featured_html(project_repos):
     if not cards:
         return (
             "<!-- FEATURED_PROJECTS:START -->\n"
-            "<p><i>Add the <code>featured</code> topic to a public repository to pin it here.</i></p>\n"
+            "<p><i>Add the <code>featured</code> topic to any public repository to pin it here automatically.</i></p>\n"
             "<!-- FEATURED_PROJECTS:END -->"
         )
 
-    blocks = []
-    for r in cards:
-        name = esc(r["name"])
-        url = esc(r["html_url"])
-        desc = esc(truncate(
-            r.get("description") or "No description yet - see the repository for details.", 135,
-        ))
-        lang = r.get("language") or "Code"
-        logo = LANG_LOGOS.get(lang)
-        logo_q = f"&logo={logo}&logoColor=58A6FF" if logo else ""
-        lang_badge = (
-            f'<img src="https://img.shields.io/badge/{shields_escape(lang)}-161B22'
-            f'?style=flat-square{logo_q}" alt="{esc(lang)}" />'
-        )
-        stars = r.get("stargazers_count", 0)
-        star_badge = (
-            f' <img src="https://img.shields.io/badge/Stars-{stars}-161B22'
-            f'?style=flat-square&logo=github&logoColor=D29922" alt="{stars} stars" />'
-            if stars else ""
-        )
-        pin_badge = (
-            ' <img src="https://img.shields.io/badge/PINNED-161B22?style=flat-square&logo=pinboard&logoColor=3FB950" alt="Pinned" />'
-            if r["name"] in pinned else ""
-        )
-        topics = [t for t in r.get("topics", []) if t.lower() not in ("featured", lang.lower())][:3]
-        pills = " ".join(f"<code>{esc(t)}</code>" for t in topics)
-        homepage = (r.get("homepage") or "").strip()
-        live = (
-            f' · <a href="{esc(homepage)}"><b>Live Demo</b></a>'
-            if homepage.startswith(("https://", "http://")) else ""
-        )
-        blocks.append(
-            "<blockquote>\n"
-            f'<p><b><a href="{url}">{name}</a></b>{pin_badge}</p>\n'
-            f"<p>{lang_badge}{star_badge} {pills}</p>\n"
-            f"<p>{desc}</p>\n"
-            f"<p><sub>Updated {format_date(r.get('pushed_at'))}{live}</sub></p>\n"
-            "</blockquote>"
-        )
+    rows = []
+    for i in range(0, len(cards), 2):
+        cells = []
+        for r in cards[i : i + 2]:
+            pin_badge = (
+                ' &nbsp;<img src="https://img.shields.io/badge/PINNED-161B22?style=flat-square&logo=pinboard&logoColor=3FB950" alt="Pinned" />'
+                if r["name"] in pinned else ""
+            )
+            name = esc(r["name"])
+            url = esc(r["html_url"])
+            desc = esc(truncate(
+                r.get("description") or "No description yet - see the repository for details.",
+                135,
+            ))
+            lang = r.get("language") or "Code"
+            logo = LANG_LOGOS.get(lang)
+            logo_q = f"&logo={logo}&logoColor=58A6FF" if logo else ""
+            lang_badge = (
+                f'<img src="https://img.shields.io/badge/{shields_escape(lang)}-161B22'
+                f'?style=flat-square{logo_q}" alt="{esc(lang)}" />'
+            )
+            stars = r.get("stargazers_count", 0)
+            star_badge = (
+                f' <img src="https://img.shields.io/badge/Stars-{stars}-161B22'
+                f'?style=flat-square&logo=github&logoColor=D29922" alt="{stars} stars" />'
+                if stars else ""
+            )
+            topics = [t for t in r.get("topics", []) if t.lower() not in ("featured", lang.lower())][:3]
+            pills = " ".join(f"<code>{esc(t)}</code>" for t in topics)
+            updated = format_date(r.get("pushed_at"))
+            homepage = (r.get("homepage") or "").strip()
+            live = (
+                f' &nbsp;-&nbsp; <a href="{esc(homepage)}"><b>Live Demo</b></a>'
+                if homepage.startswith(("https://", "http://")) else ""
+            )
+            cells.append(
+                f'    <td width="50%" valign="top">\n'
+                f'      <p><b><a href="{url}">{name}</a></b>{pin_badge}</p>\n'
+                f"      <p>{lang_badge}{star_badge} &nbsp; {pills}</p>\n"
+                f"      <p>{desc}</p>\n"
+                f"      <sub>Updated {updated}{live}</sub>\n"
+                f"    </td>"
+            )
+        if len(cells) == 1:
+            cells.append('    <td width="50%" valign="top"></td>')
+        rows.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
+
     return (
-        "<!-- FEATURED_PROJECTS:START -->\n"
-        + "\n".join(blocks)
-        + "\n<!-- FEATURED_PROJECTS:END -->"
+        "<!-- FEATURED_PROJECTS:START -->\n<table>\n"
+        + "\n".join(rows)
+        + "\n</table>\n<!-- FEATURED_PROJECTS:END -->"
     )
 
 
@@ -565,7 +649,7 @@ def main():
         if len(activity_items) >= 4:
             break
 
-    # Stable fallback date so quiet weeks produce zero commits.
+    # Use account creation date as stable fallback to avoid daily churn on quiet weeks.
     if not activity_items:
         activity_items.append(
             {"repo": USERNAME, "date": format_date(user.get("created_at")),
@@ -576,31 +660,35 @@ def main():
         original = f.read()
     readme = original
     statuses = {}
-    stamp = now.strftime("%b %d, %Y")
 
     readme, statuses["Header"] = sync_card_pair(
         "header", "HEADER", "Yohannes Mesfin - Engineering Portfolio",
-        build_header_svg, readme, stamp, user,
+        build_header_svg, readme, now.strftime("%b %d, %Y"), user,
+    )
+    readme, statuses["Skills"] = sync_card_pair(
+        "skills", "SKILLS", "Engineering Skills & Impact - Tech Stack & Operations",
+        build_skills_svg, readme, now.strftime("%b %d, %Y"),
     )
     readme, statuses["Dashboard"] = sync_card_pair(
         "dashboard", "DASHBOARD", "Engineering Telemetry - Live Metrics, Languages & Activity",
-        build_dashboard_svg, readme, stamp,
+        build_dashboard_svg, readme, now.strftime("%b %d, %Y"),
         public_repos, total_stars, followers, lang_percentages, spark_days,
     )
     readme, statuses["Activity"] = sync_card_pair(
         "activity", "ACTIVITY_CARD", "Recent Repositories & Live Commit Feed",
-        build_activity_svg, readme, stamp, recent_repos, activity_items,
+        build_activity_svg, readme, now.strftime("%b %d, %Y"),
+        recent_repos, activity_items,
     )
 
     before = readme
-    featured = build_featured_html(project_repos)
+    featured = build_featured_cards_html(project_repos)
     if "<!-- FEATURED_PROJECTS:START -->" in readme and "<!-- FEATURED_PROJECTS:END -->" in readme:
         readme = re.sub(
             r"<!-- FEATURED_PROJECTS:START -->.*?<!-- FEATURED_PROJECTS:END -->",
             lambda _m: featured, readme, flags=re.DOTALL,
         )
     else:
-        print("::warning::FEATURED_PROJECTS markers missing in README.md — appending block")
+        print("::warning::FEATURED_PROJECTS markers missing in README.md - appending block")
         readme = readme.rstrip() + "\n\n" + featured + "\n"
     statuses["Featured projects"] = "updated" if readme != before else "unchanged"
 
@@ -618,8 +706,8 @@ def main():
         lines += [f"| {k} | {labels[v]} |" for k, v in statuses.items()]
         lines += [
             "",
-            f"**Repos:** {public_repos} · **Stars:** {total_stars} · "
-            f"**Followers:** {followers} · **Events (7d):** {events_7d} "
+            f"**Repos:** {public_repos} - **Stars:** {total_stars} - "
+            f"**Followers:** {followers} - **Events (7d):** {events_7d} "
             f"({active_days}/7 active days)",
             "",
         ]
