@@ -28,8 +28,8 @@
 <!-- SKILLS:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/skills-dark.svg?v=a3ab783b" />
-    <img src="./assets/skills-light.svg?v=a3ab783b" alt="Engineering Skills &amp; Impact - Tech Stack &amp; Operations" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/skills-dark.svg?v=86a95215" />
+    <img src="./assets/skills-light.svg?v=86a95215" alt="Engineering Skills &amp; Impact - Tech Stack &amp; Operations" width="100%" />
   </picture>
 </div>
 <!-- SKILLS:END -->
@@ -74,8 +74,8 @@
 <!-- DASHBOARD:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/dashboard-dark.svg?v=75b77894" />
-    <img src="./assets/dashboard-light.svg?v=75b77894" alt="Engineering Telemetry - Live Metrics, Languages &amp; Activity" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/dashboard-dark.svg?v=bca0d1db" />
+    <img src="./assets/dashboard-light.svg?v=bca0d1db" alt="Engineering Telemetry - Live Metrics, Languages &amp; Activity" width="100%" />
   </picture>
 </div>
 <!-- DASHBOARD:END -->
@@ -85,8 +85,8 @@
 <!-- ACTIVITY_CARD:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=a08806c6" />
-    <img src="./assets/activity-light.svg?v=a08806c6" alt="Recent Repositories &amp; Live Commit Feed" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=26b857dd" />
+    <img src="./assets/activity-light.svg?v=26b857dd" alt="Recent Repositories &amp; Live Commit Feed" width="100%" />
   </picture>
 </div>
 <!-- ACTIVITY_CARD:END -->
