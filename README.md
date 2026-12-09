@@ -39,8 +39,8 @@
 <!-- FEATURED_PROJECTS:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/featured-dark.svg?v=e4a1ade9" />
-    <img src="./assets/featured-light.svg?v=e4a1ade9" alt="Featured Engineering Projects - Pinned Repositories" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/featured-dark.svg?v=71683f21" />
+    <img src="./assets/featured-light.svg?v=71683f21" alt="Featured Engineering Projects - Pinned Repositories" width="100%" />
   </picture>
 </div>
 <p align="center"><sub><a href="https://github.com/Johnmesfn/tiny-time-ago"><b>tiny-time-ago</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/geez-utils"><b>geez-utils</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/portfolio"><b>portfolio</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/automation-project"><b>automation-project</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn?tab=repositories">All repositories</a></sub></p>
@@ -51,8 +51,8 @@
 <!-- DASHBOARD:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/dashboard-dark.svg?v=9cfe5c6a" />
-    <img src="./assets/dashboard-light.svg?v=9cfe5c6a" alt="Engineering Telemetry - Live Metrics, Languages &amp; Activity" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/dashboard-dark.svg?v=3405ddfc" />
+    <img src="./assets/dashboard-light.svg?v=3405ddfc" alt="Engineering Telemetry - Live Metrics, Languages &amp; Activity" width="100%" />
   </picture>
 </div>
 <!-- DASHBOARD:END -->
@@ -62,8 +62,8 @@
 <!-- ACTIVITY_CARD:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=7b458281" />
-    <img src="./assets/activity-light.svg?v=7b458281" alt="Recent Repositories &amp; Live Commit Feed" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=2329811c" />
+    <img src="./assets/activity-light.svg?v=2329811c" alt="Recent Repositories &amp; Live Commit Feed" width="100%" />
   </picture>
 </div>
 <!-- ACTIVITY_CARD:END -->
