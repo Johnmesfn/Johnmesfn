@@ -36,28 +36,28 @@
   <line x1="494" y1="74" x2="494" y2="248" stroke="#D0D7DE" stroke-width="2"/>  <g transform="translate(486, 58)">
     <circle cx="8" cy="16" r="5" fill="#FFFFFF" stroke="#3FB950" stroke-width="2.5"/>
     <rect x="24" y="0" width="422" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
-    <text x="38" y="20" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">Johnmesfn</text>
-    <text x="432" y="20" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Dec 07, 2026</text>
-    <text x="38" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Pushed to dev</text>
+    <text x="38" y="20" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">geez-utils</text>
+    <text x="432" y="20" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Dec 09, 2026</text>
+    <text x="38" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Pushed to main</text>
   </g>  <g transform="translate(486, 116)">
     <circle cx="8" cy="16" r="5" fill="#FFFFFF" stroke="#3FB950" stroke-width="2.5"/>
     <rect x="24" y="0" width="422" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
-    <text x="38" y="20" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">Johnmesfn</text>
-    <text x="432" y="20" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Dec 07, 2026</text>
+    <text x="38" y="20" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">tiny-time-ago</text>
+    <text x="432" y="20" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Dec 09, 2026</text>
     <text x="38" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Pushed to main</text>
   </g>  <g transform="translate(486, 174)">
     <circle cx="8" cy="16" r="5" fill="#FFFFFF" stroke="#3FB950" stroke-width="2.5"/>
     <rect x="24" y="0" width="422" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
-    <text x="38" y="20" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">geez-utils</text>
+    <text x="38" y="20" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">Johnmesfn</text>
     <text x="432" y="20" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Dec 07, 2026</text>
-    <text x="38" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Pushed to main</text>
+    <text x="38" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Pushed to dev</text>
   </g>  <g transform="translate(486, 232)">
-    <circle cx="8" cy="16" r="5" fill="#FFFFFF" stroke="#A371F7" stroke-width="2.5"/>
+    <circle cx="8" cy="16" r="5" fill="#FFFFFF" stroke="#3FB950" stroke-width="2.5"/>
     <rect x="24" y="0" width="422" height="48" rx="8" fill="#F6F8FA" stroke="#D0D7DE"/>
     <text x="38" y="20" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">Johnmesfn</text>
     <text x="432" y="20" fill="#59636E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" text-anchor="end">Dec 07, 2026</text>
-    <text x="38" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Merged pull request</text>
+    <text x="38" y="38" fill="#59636E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5">Pushed to main</text>
   </g>
 
-  <text x="932" y="298" fill="#818B98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">github.com/Johnmesfn - Dec 09, 2026</text>
+  <text x="932" y="298" fill="#818B98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">github.com/Johnmesfn - Dec 11, 2026</text>
 </svg>
