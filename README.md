@@ -39,11 +39,11 @@
 <!-- FEATURED_PROJECTS:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/featured-dark.svg?v=71683f21" />
-    <img src="./assets/featured-light.svg?v=71683f21" alt="Featured Engineering Projects - Pinned Repositories" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/featured-dark.svg?v=6a28b364" />
+    <img src="./assets/featured-light.svg?v=6a28b364" alt="Featured Engineering Projects - Pinned Repositories" width="100%" />
   </picture>
 </div>
-<p align="center"><sub><a href="https://github.com/Johnmesfn/tiny-time-ago"><b>tiny-time-ago</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/geez-utils"><b>geez-utils</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/portfolio"><b>portfolio</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/automation-project"><b>automation-project</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn?tab=repositories">All repositories</a></sub></p>
+<p align="center"><sub><a href="https://github.com/Johnmesfn/tiny-time-ago"><b>tiny-time-ago</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/ethcal"><b>ethcal</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/geez-utils"><b>geez-utils</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/portfolio"><b>portfolio</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn?tab=repositories">All repositories</a></sub></p>
 <!-- FEATURED_PROJECTS:END -->
 
 <p align="center"><img src="https://img.shields.io/badge/ENGINEERING_TELEMETRY-0D1117?style=flat-square&logo=grafana&logoColor=3FB950" alt="Engineering Telemetry" /></p>
@@ -51,8 +51,8 @@
 <!-- DASHBOARD:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/dashboard-dark.svg?v=9527ddca" />
-    <img src="./assets/dashboard-light.svg?v=9527ddca" alt="Engineering Telemetry - Live Metrics, Languages &amp; Activity" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/dashboard-dark.svg?v=6d111e16" />
+    <img src="./assets/dashboard-light.svg?v=6d111e16" alt="Engineering Telemetry - Live Metrics, Languages &amp; Activity" width="100%" />
   </picture>
 </div>
 <!-- DASHBOARD:END -->
@@ -62,8 +62,8 @@
 <!-- ACTIVITY_CARD:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=54078e49" />
-    <img src="./assets/activity-light.svg?v=54078e49" alt="Recent Repositories &amp; Live Commit Feed" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=33c43465" />
+    <img src="./assets/activity-light.svg?v=33c43465" alt="Recent Repositories &amp; Live Commit Feed" width="100%" />
   </picture>
 </div>
 <!-- ACTIVITY_CARD:END -->
