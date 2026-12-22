@@ -27,7 +27,7 @@
     
     <rect x="18" y="78" width="48" height="20" rx="6" fill="#0D1117" stroke="#30363D"/><text x="42.0" y="92" fill="#3572A5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" text-anchor="middle">Python</text>
     
-    <text x="428" y="92" fill="#484F58" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">Dec 21, 2026</text>
+    <text x="428" y="92" fill="#484F58" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">Dec 22, 2026</text>
   </g>  <g transform="translate(28, 182)">
     <rect x="0" y="0" width="444" height="110" rx="10" fill="#161B22" stroke="#30363D"/>
     <circle cx="18" cy="22" r="5" fill="#00ADD8"/>
@@ -50,5 +50,5 @@
     <text x="428" y="92" fill="#484F58" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">Dec 09, 2026</text>
   </g>
 
-  <text x="932" y="312" fill="#484F58" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">github.com/Johnmesfn - Dec 21, 2026</text>
+  <text x="932" y="312" fill="#484F58" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">github.com/Johnmesfn - Dec 22, 2026</text>
 </svg>
