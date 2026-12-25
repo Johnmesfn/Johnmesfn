@@ -51,8 +51,8 @@
 <!-- DASHBOARD:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/dashboard-dark.svg?v=29924cae" />
-    <img src="./assets/dashboard-light.svg?v=29924cae" alt="Engineering Telemetry - Live Metrics, Languages &amp; Activity" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/dashboard-dark.svg?v=06e666c2" />
+    <img src="./assets/dashboard-light.svg?v=06e666c2" alt="Engineering Telemetry - Live Metrics, Languages &amp; Activity" width="100%" />
   </picture>
 </div>
 <!-- DASHBOARD:END -->
