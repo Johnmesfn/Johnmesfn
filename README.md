@@ -39,8 +39,8 @@
 <!-- FEATURED_PROJECTS:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/featured-dark.svg?v=19ddf7f7" />
-    <img src="./assets/featured-light.svg?v=19ddf7f7" alt="Featured Engineering Projects - Pinned Repositories" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/featured-dark.svg?v=152dd302" />
+    <img src="./assets/featured-light.svg?v=152dd302" alt="Featured Engineering Projects - Pinned Repositories" width="100%" />
   </picture>
 </div>
 <p align="center"><sub><a href="https://github.com/Johnmesfn/tiny-time-ago"><b>tiny-time-ago</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/my-job-bot"><b>my-job-bot</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/ethcal-ts"><b>ethcal-ts</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn/ethcal"><b>ethcal</b></a> &nbsp;·&nbsp; <a href="https://github.com/Johnmesfn?tab=repositories">All repositories</a></sub></p>
@@ -62,8 +62,8 @@
 <!-- ACTIVITY_CARD:START -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=27ec56c8" />
-    <img src="./assets/activity-light.svg?v=27ec56c8" alt="Recent Repositories &amp; Live Commit Feed" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg?v=6471264e" />
+    <img src="./assets/activity-light.svg?v=6471264e" alt="Recent Repositories &amp; Live Commit Feed" width="100%" />
   </picture>
 </div>
 <!-- ACTIVITY_CARD:END -->
